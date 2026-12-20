@@ -2116,5 +2116,23 @@
     }
    ]
   }
+ },
+ "impacto": {
+  "intern_ano": 6627.0,
+  "valor_ano": 7491513.9,
+  "custo_medio": 1130.5,
+  "dias_ano": 41963.7,
+  "dias_medio": 6.3,
+  "leitos": 115.0,
+  "adultos_ano": 1864.7,
+  "dias_adultos_ano": 11346.0,
+  "criancas_ano": 2274.3,
+  "idosos_ano": 2488.0,
+  "obitos_ano": 619.7,
+  "obitos_menos60_ano": 149.7,
+  "valor_fora_ano": 3650714.2,
+  "pct_fora": 0.208,
+  "menos_internacoes_ano": 1924,
+  "menos_dias_ano": 12183
  }
 }

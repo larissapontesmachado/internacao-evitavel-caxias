@@ -76,7 +76,7 @@ ol{padding-left:1.2em;margin:0}ol li{margin-bottom:8px}
 </head>
 <body>
 <nav class="scroll" aria-label="Seções">
-<a href="#inicio">Início</a><a href="#caxias">Duque de Caxias</a><a href="#pergunta">Internação evitável</a><a href="#resultados">Resultados</a><a href="#obitos">Quem morre</a><a href="#endereco">O problema do endereço</a><a href="#como">Como foi feito</a>
+<a href="#inicio">Início</a><a href="#caxias">Duque de Caxias</a><a href="#pergunta">Internação evitável</a><a href="#resultados">Resultados</a><a href="#obitos">Quem morre</a><a href="#impacto">Custo</a><a href="#endereco">O problema do endereço</a><a href="#como">Como foi feito</a>
 </nav>
 <p id="erro">Não foi possível carregar os dados (dados.json).</p>
 
@@ -198,6 +198,17 @@ ol{padding-left:1.2em;margin:0}ol li{margin-bottom:8px}
 </div>
 </div></section>
 
+<section class="band alt" id="impacto"><div class="wrap">
+<h2>O custo para a cidade e para as famílias</h2>
+<p>Média por ano, 2023 a 2025, só das internações que o posto de saúde poderia ter evitado.</p>
+<div class="two" style="margin-top:20px">
+<div><h3>Para a cidade</h3><div class="figs" id="imc" style="margin-top:12px"></div></div>
+<div><h3>Para as famílias</h3><div class="figs" id="imf" style="margin-top:12px"></div></div>
+</div>
+<p id="imq" style="margin-top:28px;font-family:Spectral,Georgia,serif;font-size:21px;line-height:1.3;max-width:60ch"></p>
+<p class="note">O valor é o que o SUS paga pela tabela nacional. Não inclui o que a prefeitura complementa, o transporte, os dias de trabalho perdidos nem o custo de uma morte evitável, que não aparecem nos dados. Apesar da queda no número de internações, o gasto total ficou estável, porque o valor pago por internação subiu no período. Por isso o ganho medido aqui é em pessoas e leitos, não em reais economizados.</p>
+</div></section>
+
 <section class="band" id="endereco"><div class="wrap two">
 <div>
 <h2>O SUS nem sempre sabe onde o paciente mora</h2>
@@ -308,6 +319,11 @@ const lx=v=>Math.log(v),lo=lx(0.15),hi=lx(4),pos=v=>(Math.min(Math.max(lx(v),lo)
 $('oor').innerHTML=`<div class="or h"><span></span><span>menos chance ← 1 → mais chance</span><span></span></div>`+SEL.filter(x=>RC[x[0]]).map(([k,l,ref])=>{const r=RC[k];return `<div class="or" style="--one:${pos(1)}%"><span>${l} <span class="note">${ref}</span></span><div class="ax"><i class="ci" style="left:${pos(r.ic_inf)}%;width:${pos(r.ic_sup)-pos(r.ic_inf)}%"></i><i class="pt" style="left:${pos(r.or)}%"></i></div><span class="v">${fmt(r.or,2)}</span></div>`}).join('');
 $('oconc').textContent=`Depois de considerar a idade e a doença, ser homem, morar em um distrito ou outro e ser internado fora da cidade não mudam o risco de morrer: as faixas cruzam a linha do 1. O risco está na idade e no tipo de doença, as mesmas pessoas que mais dependem do acompanhamento contínuo da Clínica da Família.`;
 $('ovalid').textContent=`Modelo: regressão logística treinada com 2023–2025 (${fmt(mo.n_treino)} internações) e testada em 2026 (${fmt(mo.n_teste)}), meses que o modelo não viu. Acerto (AUC) de ${fmt(mo.auc_teste,2)} no teste; previu ${fmt(mo.calibracao.previstos)} mortes em 2026, e ocorreram ${fmt(mo.calibracao.observados)}.`;
+// impacto
+const I=d.impacto,fg=a=>a.map(f=>`<div class="fig${f[2]?' k':''}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+$('imc').innerHTML=fg([['R$ '+fmt(I.valor_ano/1e6,1)+' mi','pagos pelo SUS por ano',1],['R$ '+fmt(I.custo_medio)+'','em média por internação'],[fmt(I.leitos),'leitos ocupados o ano inteiro, o tamanho de um hospital médio'],['R$ '+fmt(I.valor_fora_ano/1e6,1)+' mi',`gastos com internações fora de Caxias: ${fmt(I.pct_fora*100,0)}% das internações, metade do valor`]]);
+$('imf').innerHTML=fg([[fmt(I.intern_ano),`pessoas internadas, cerca de ${fmt(I.intern_ano/365,0)} por dia`,1],[fmt(Math.round(I.dias_ano/1000))+' mil','dias passados no hospital'],[fmt(Math.round(I.dias_adultos_ano/1000))+' mil','dias de adultos de 15 a 59 anos longe do trabalho'],[fmt(I.obitos_menos60_ano),'mortes de pessoas com menos de 60 anos']]);
+$('imq').textContent=`A queda de 26% representa cerca de ${fmt(I.menos_internacoes_ano)} internações a menos por ano: ${fmt(Math.round(I.menos_dias_ano/1000))} mil dias que essas pessoas passaram em casa, e não num leito de hospital.`;
 // pipeline
 const P=d.pipeline,ok=Q.status.find(s=>s.cep_status==='ok');
 $('pipe').innerHTML=[[fmt(P.linhas_rj/1e6,1)+' mi','internações no estado do Rio','46 arquivos mensais do SUS'],[fmt(Q.total),'de moradores de Caxias','sem duplicatas'],[fmt(M.pct_icsap,1)+'%','eram evitáveis','lista oficial do Ministério da Saúde'],[fmt(ok.pct,0)+'%','com bairro confiável','depois do tratamento do endereço'],['41','bairros, 4 distritos','limites oficiais do IBGE']]

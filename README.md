@@ -20,6 +20,7 @@ ICSAP são internações que um bom acompanhamento na atenção primária costum
 | Distritos | queda nos 4, de −16% (Imbariê) a −38% (Xerém) |
 | Grupos que não caíram | pneumonias e asma (estáveis), pré-natal (+22%) |
 | Hipótese "bairro mais vulnerável interna mais" | **não confirmada**: razão 0,98 (IC 95% 0,93–1,02) |
+| Custo anual (2023–2025) | **R$ 7,5 mi** pagos pelo SUS, **115 leitos** ocupados o ano todo, 42 mil dias de hospital; R$ 3,7 mi gastos fora de Caxias |
 | Mortes no hospital por doença evitável | **~620 por ano**; letalidade de 9,2%, chegando a 26,5% acima de 80 anos |
 | Modelo de risco de óbito (regressão logística) | idade e tipo de doença explicam o risco; sexo, distrito e ser internado fora de Caxias não mudam o risco. AUC de 0,81 em 2026 (dados não vistos) |
 
@@ -44,6 +45,7 @@ Portaria 221/2008 ───┘
 | Análises | `src/05_analises.py` | Taxas por distrito e bairro, custo, evasão, doenças |
 | Vulnerabilidade | `src/06_vulnerabilidade.py` | Índice por PCA, taxas padronizadas por idade, razão de taxas com IC 95% |
 | Tendência | `src/07_tendencia.py` | Comparação 2023–2026 nos mesmos meses |
+| Impacto | `src/09_impacto.py` | Custo, dias, leitos e perfil dos internados (média anual 2023–2025) |
 | Óbitos | `src/08_obitos.py` | Regressão logística do óbito hospitalar (IRLS em NumPy), com validação temporal (treino 2023–2025, teste 2026), AUC e calibração |
 
 ### Qualidade de dados: o achado técnico central
@@ -94,7 +96,8 @@ python -I src/04_banco.py
 python -I src/05_analises.py
 python -I src/06_vulnerabilidade.py
 python -I src/07_tendencia.py
-python -I src/08_obitos.py            # completa site/dados.json
+python -I src/08_obitos.py
+python -I src/09_impacto.py           # completa site/dados.json
 python -m http.server --directory site 8000
 ```
 
