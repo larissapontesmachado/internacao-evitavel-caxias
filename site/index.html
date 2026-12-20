@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internação evitável em Caxias</title>
+<meta name="claude:search" content="Painel de dados abertos sobre internações por condições sensíveis à atenção primária em Duque de Caxias, de 2023 a 2026. Explica em linguagem simples a cidade, a pergunta da pesquisa, os resultados por distrito, bairro e doença, o problema do endereço nos registros do SUS e como a análise foi feita. Visual de reportagem de dados, fundo branco, tinta escura e azul ultramar.">
+<meta name="description" content="Pesquisa com dados públicos do SUS: as internações que um posto de saúde poderia evitar diminuíram em Duque de Caxias com a expansão das Clínicas da Família?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5a66,#a3a1b3);--line:light-dark(#e4e3ea,#262838);--soft:light-dark(#f3f3f7,#161827);--acc:light-dark(#1d2bd8,#7f8cff);--acc2:light-dark(#c9cdf7,#2c3270);--warn:light-dark(#c2410c,#fb923c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}.alt{background:var(--soft)}
+.note{font-size:13px;color:var(--mute)}
+nav{display:flex;gap:20px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px}
+nav a{color:var(--ink);text-decoration:none;flex:none}nav a:hover{color:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin-top:24px}
+.fig b{display:block;font-family:Spectral,Georgia,serif;font-size:clamp(30px,4vw,44px);font-weight:500;line-height:1}
+.fig span{font-size:14px;color:var(--mute)}.fig.k b{color:var(--acc)}
+.bar{height:22px}.bar i{display:block;height:100%;background:var(--acc2);border-radius:0 3px 3px 0}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.row.hot .bar i{background:var(--acc)}.row.up .v{color:var(--warn)}
+.dist button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:9em minmax(0,1fr) 3.4em 4.6em;gap:12px;align-items:center;width:100%;min-height:50px;padding:6px 8px;border-radius:6px;cursor:pointer}
+.dist button:hover,.dist button[aria-pressed=true]{background:var(--soft)}
+.dist button[aria-pressed=true] .bar i{background:var(--acc)}
+.dist .nm{font-weight:500;line-height:1.2}.dist .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.dist .d{text-align:right;font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600}
+.dist .h{display:grid;grid-template-columns:9em minmax(0,1fr) 3.4em 4.6em;gap:12px;padding:0 8px;font-size:13px;color:var(--mute)}
+.dist .h span:nth-child(n+3){text-align:right}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.yr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:220px;margin-top:8px}
+.yr div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:14px}
+.yr i{display:block;background:var(--acc2);border-radius:4px 4px 0 0}.yr div:last-child i{background:var(--acc)}
+.yr b{font:500 20px Spectral,Georgia,serif;margin-bottom:4px}
+.bt{display:grid;grid-template-columns:minmax(8em,1.4fr) 5.5em minmax(0,1fr);gap:6px 14px;align-items:center;font-size:15px}
+.bt .h{font-size:13px;color:var(--mute)}.bt .n{text-align:right;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.bt .cell{display:grid;grid-template-columns:minmax(0,1fr) 2.8em;gap:8px;align-items:center}
+.bt .cell .v{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.bt .sup{font-size:13px;color:var(--mute)}
+svg{display:block;width:100%}
+.scroll{overflow-x:auto}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:24px 0 8px}
+.pipe div{padding:14px 16px 14px 0;border-top:3px solid var(--ink);position:relative}
+.pipe div:not(:last-child)::after{content:"→";position:absolute;right:6px;top:10px;color:var(--mute)}
+.pipe b{display:block;font:500 26px/1.1 Spectral,Georgia,serif;color:var(--acc)}
+.pipe span{display:block;font-size:14px;margin-top:4px}.pipe em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:6px}
+.arch{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;font-size:15px}
+.arch span{padding:10px 14px;background:var(--bg);border:1px solid var(--line);border-radius:6px}.arch i{font-style:normal;color:var(--mute)}
+ul{padding-left:1.1em;margin:0}li{margin-bottom:8px;max-width:68ch}
+footer{font-size:14px;color:var(--mute);margin-top:28px}footer a{color:var(--acc)}
+#erro{display:none;padding:16px;background:var(--soft)}
+.path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}@media(max-width:700px){.path{grid-template-columns:minmax(0,1fr)}}
+.lane{padding:16px 18px;border-radius:8px;background:var(--soft)}.lane.good{background:var(--acc);color:#fff}
+.tag{display:block;font-weight:600;margin-bottom:10px}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:6px}.flow li{padding:8px 12px;border-radius:6px;background:var(--bg);color:var(--ink);margin:0}.lane.good .flow li{background:rgba(255,255,255,.14);color:#fff}
+.flow li:not(:last-child)::after{content:" ↓";color:inherit;opacity:.6}
+table.ex{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}table.ex th,table.ex td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.ex th{font-size:13px;color:var(--mute);font-weight:600}table.ex td:first-child{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-top:8px}
+ol{padding-left:1.2em;margin:0}ol li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<nav class="scroll" aria-label="Seções">
+<a href="#inicio">Início</a><a href="#caxias">Duque de Caxias</a><a href="#pergunta">Internação evitável</a><a href="#resultados">Resultados</a><a href="#endereco">O problema do endereço</a><a href="#como">Como foi feito</a>
+</nav>
+<p id="erro">Não foi possível carregar os dados (dados.json).</p>
+
+<section class="band" id="inicio"><div class="wrap two">
+<div>
+<h1>Quando o posto de saúde funciona, o hospital esvazia</h1>
+<p>Uma pessoa com pressão alta que tem consulta, exame e remédio perto de casa dificilmente vai parar num hospital. Sem esse acompanhamento, a doença piora, e a internação acontece. Esta pesquisa usa dados públicos do SUS para medir isso em Duque de Caxias, uma cidade da periferia do Rio de Janeiro onde, como em boa parte do Brasil, a maioria das pessoas depende do sistema público.</p>
+<p>A pergunta é simples: <b>Caxias abriu dezenas de Clínicas da Família nos últimos anos. As internações que um posto de saúde poderia evitar diminuíram?</b></p>
+<div class="figs" id="figs"></div>
+</div>
+<div>
+<p style="font-weight:600;margin-bottom:0">Internações que poderiam ser evitadas, moradores de Caxias, janeiro a junho</p>
+<p class="note">Mesmos meses em todos os anos, para comparar de forma justa.</p>
+<div class="yr" id="yr"></div>
+<p class="note" style="margin-top:12px">Resposta curta: sim, caíram 26% em três anos, bem mais que as internações em geral. Isso coincide com a expansão das clínicas, mas não prova sozinho que ela é a causa.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="caxias"><div class="wrap">
+<h2>Duque de Caxias em poucas linhas</h2>
+<div class="two">
+<div>
+<p>Duque de Caxias fica na Baixada Fluminense, região metropolitana do Rio de Janeiro. São cerca de <b id="pop"></b> habitantes, mais que muitas capitais brasileiras, distribuídos em 4 distritos e 41 bairros oficiais. Há bairros urbanos e densos perto do Rio e áreas quase rurais na serra, em Xerém. Em muitos bairros a casa não é ligada à rede de água e depende de poço ou outra fonte, como mostram os números ao lado.</p>
+<p>Quando um morador precisa ser internado, 1 em cada 4 vezes isso acontece fora de Caxias, sobretudo no Rio. Por isso a <b>Clínica da Família</b>, o posto de saúde do bairro com médico, enfermeiro e agentes comunitários que visitam as casas, faz tanta diferença.</p>
+<p class="note">Indicadores ao lado: Censo 2022 (IBGE), calculados por bairro e somados para a cidade.</p>
+</div>
+<div>
+<div class="figs" id="cx" style="margin-top:0"></div>
+<p style="font-weight:600;margin:24px 0 8px">População por distrito</p>
+<div class="rows" id="dpop"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="pergunta"><div class="wrap">
+<h2>O que é uma internação evitável</h2>
+<p>É uma internação por uma doença que, se fosse acompanhada no posto de saúde, normalmente não chegaria ao hospital. Veja o caminho de uma pessoa com pressão alta:</p>
+<div class="path">
+<div class="lane bad"><span class="tag">Sem acompanhamento</span>
+<ol class="flow"><li>Tem pressão alta, mas não consegue consulta</li><li>Fica sem remédio ou toma do jeito errado</li><li>A pressão sobe por meses sem ninguém perceber</li><li><b>Tem um AVC e é internada</b></li></ol></div>
+<div class="lane good"><span class="tag">Com a Clínica da Família</span>
+<ol class="flow"><li>Tem pressão alta e é atendida perto de casa</li><li>Recebe remédio e volta para medir a pressão</li><li>O agente de saúde visita e acompanha</li><li><b>A pressão fica controlada, e ela segue em casa</b></li></ol></div>
+</div>
+<p style="margin-top:20px">O Ministério da Saúde tem uma <b>lista oficial</b> dessas doenças e usa o número de internações por elas para avaliar se a atenção primária está funcionando. Alguns exemplos:</p>
+<div class="scroll"><table class="ex"><thead><tr><th>Doença</th><th>O que o posto de saúde faz</th><th>O que acontece sem isso</th></tr></thead><tbody>
+<tr><td>Pressão alta</td><td>Mede a pressão, receita e acompanha o remédio</td><td>AVC, infarto, insuficiência cardíaca</td></tr>
+<tr><td>Diabetes</td><td>Controla a glicose, orienta alimentação, examina os pés</td><td>Coma, feridas graves, amputação</td></tr>
+<tr><td>Asma</td><td>Receita a bombinha e acompanha as crises</td><td>Crise grave que exige internação</td></tr>
+<tr><td>Infecção urinária</td><td>Faz o exame e trata cedo com antibiótico</td><td>Infecção no rim</td></tr>
+<tr><td>Gravidez</td><td>Consultas de pré-natal e teste de sífilis</td><td>Bebê nasce com sífilis, complicações no parto</td></tr>
+</tbody></table></div>
+
+<div class="two" style="margin-top:40px">
+<div>
+<h3>Qual é a causa do problema</h3>
+<p>A causa principal é a <b>falta de acompanhamento perto de casa</b>: poucas equipes de Saúde da Família, consulta difícil de marcar, falta de remédio ou de exame. A doença, que seria simples de controlar, só é tratada quando já virou emergência.</p>
+<p>Em Duque de Caxias, segundo a prefeitura, apenas cerca de <b>20% da população</b> era coberta pela Saúde da Família até poucos anos atrás. Desde então, dezenas de Clínicas da Família foram abertas, e a cobertura passou de <b>60%</b> em 2026.</p>
+</div>
+<div>
+<h3>Por que isso importa</h3>
+<p id="porque"></p>
+<h3 style="margin-top:20px">As três perguntas da pesquisa</h3>
+<ol><li>As internações evitáveis diminuíram enquanto as Clínicas da Família se expandiam?</li><li>Onde e em quais doenças elas ainda não diminuíram?</li><li>Os bairros mais pobres internam mais?</li></ol>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="resultados"><div class="wrap">
+<h2>Resultados</h2>
+<div class="two">
+<div>
+<h3>1. A queda aparece nos quatro distritos</h3>
+<p>Variação das internações evitáveis de jan–jun de 2023 para jan–jun de 2026. A "taxa" é quantas internações evitáveis acontecem por ano a cada 10 mil moradores, para comparar distritos de tamanhos diferentes. Clique num distrito para ver os bairros.</p>
+<div class="dist"><div class="h"><span>Distrito</span><span></span><span>Taxa</span><span>2023→26</span></div><div id="dist"></div></div>
+</div>
+<div>
+<p style="font-weight:600;margin:0 0 10px" id="btit"></p>
+<div class="scroll"><div class="bt" id="bt"></div></div>
+<p class="note" style="margin-top:10px">Taxa ajustada por idade, para que bairros com mais idosos não pareçam piores só por isso (2023–2025). Bairros com menos de 10 internações ficam ocultos, para proteger a privacidade dos moradores.</p>
+</div>
+</div>
+<div class="two" style="margin-top:48px">
+<div>
+<h3>2. Doenças crônicas caíram; respiratórias e pré-natal, não</h3>
+<p>As maiores quedas estão em problemas que dependem de acompanhamento contínuo, como AVC, doença pulmonar crônica, insuficiência cardíaca e diabetes. Pneumonia e asma ficaram estáveis, e as internações por complicações no pré-natal (como sífilis congênita e infecção urinária na gravidez) aumentaram. É aí que a atenção primária ainda precisa avançar.</p>
+<p class="note">Variação jan–jun 2026 × jan–jun 2023. Grupos com ao menos 50 internações em 2023.</p>
+</div>
+<div class="rows" id="grp"></div>
+</div>
+<div class="two" style="margin-top:48px">
+<div>
+<h3>3. Bairros mais pobres não internam mais, e isso também é um resultado</h3>
+<p>A ideia inicial era que os bairros mais vulneráveis teriam mais internações evitáveis. Para testar, foi montado um índice de vulnerabilidade de cada bairro com dados do Censo: falta de água encanada, esgoto, coleta de lixo e analfabetismo.</p>
+<p id="hip" style="font-family:Spectral,Georgia,serif;font-size:21px;line-height:1.3"></p>
+<p>As taxas variam bastante de um bairro para outro, mas não acompanham a pobreza nem a distância até o hospital. Uma explicação possível é a diferença na oferta de equipes de Saúde da Família entre os bairros, que é o próximo passo desta pesquisa.</p>
+</div>
+<div class="rows" id="ter"></div>
+</div>
+</div></section>
+
+<section class="band" id="endereco"><div class="wrap two">
+<div>
+<h2>O SUS nem sempre sabe onde o paciente mora</h2>
+<p>Para saber de qual bairro vêm as internações, é preciso o endereço do paciente. No sistema do SUS, ele aparece como <b>CEP</b>, o código de 8 números que os Correios usam para cada rua. Na teoria, basta ligar o CEP ao bairro.</p>
+<p>Na prática, a pesquisa descobriu que <b id="pcth"></b> das internações registravam o <b>CEP do próprio hospital</b> no lugar do endereço do paciente. Os motivos não aparecem nos dados. Entre as hipóteses estão o paciente sem comprovante de residência, um endereço que o sistema não reconhece ou simplesmente a pressa no registro.</p>
+<p>Sem esse cuidado, os bairros em volta dos hospitais pareceriam os mais doentes da cidade, e os bairros de onde as pessoas realmente vêm ficariam invisíveis. A pesquisa separou esses casos antes de qualquer conta.</p>
+</div>
+<div>
+<p style="font-weight:600;margin-bottom:6px">Os 5 CEPs com mais internações · % vindas de um único hospital</p>
+<div class="rows" id="cep"></div>
+<p style="font-weight:600;margin:24px 0 6px">O que foi possível saber sobre o endereço</p>
+<div class="rows" id="st"></div>
+<p class="note" style="margin-top:8px">"CEP de rodovia": ruas longas como a Rodovia Washington Luiz atravessam vários bairros com o mesmo CEP, então não dá para saber de qual bairro a pessoa é.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="como"><div class="wrap">
+<h2>Como a pesquisa foi feita</h2>
+<div class="pipe" id="pipe"></div>
+<div class="two" style="margin-top:32px">
+<div>
+<h3>Em linguagem simples</h3>
+<ol>
+<li><b>Coleta:</b> todas as internações do SUS no estado do Rio, de jan/2023 a out/2026, baixadas do DATASUS, o portal de dados do Ministério da Saúde. O período da pandemia ficou de fora.</li>
+<li><b>Abertura dos arquivos:</b> o formato do DATASUS não abre em programas comuns; foi escrito um programa próprio em Python para lê-los.</li>
+<li><b>Limpeza:</b> só moradores de Caxias, sem registros duplicados, com o tratamento do endereço explicado acima.</li>
+<li><b>Bairro de cada paciente:</b> o CEP foi ligado ao bairro pelo cadastro de endereços do Censo 2022 (IBGE).</li>
+<li><b>Análise:</b> banco de dados analítico (DuckDB), contas em SQL e estatística (taxas ajustadas por idade, índice de vulnerabilidade, intervalo de confiança).</li>
+<li><b>Publicação:</b> só números agregados chegam a este site. Nenhum dado pessoal sai do computador onde a análise foi feita.</li>
+</ol>
+</div>
+<div>
+<h3>Limites</h3>
+<ul>
+<li>A queda coincide com a expansão das Clínicas da Família, mas outras mudanças no período também podem ter influído. É uma associação, não uma prova de causa.</li>
+<li>A cobertura de cerca de 20% para mais de 60% é informação divulgada pela prefeitura, não foi calculada aqui.</li>
+<li>Cerca de 1 em cada 5 internações não pôde ser ligada a um bairro, então as taxas por bairro ficam abaixo da realidade.</li>
+<li>Os meses mais recentes chegam incompletos ao sistema; por isso as comparações usam janeiro a junho.</li>
+</ul>
+<h3 style="margin-top:20px">Arquitetura</h3>
+<div class="arch"><span>DATASUS · IBGE · CNES</span><i>→</i><span>Python</span><i>→</i><span>DuckDB + SQL</span><i>→</i><span>JSON agregado</span><i>→</i><span>HTML + JS</span></div>
+</div>
+</div>
+<footer><p>Fontes: SIH-SUS e CNES (DATASUS/Ministério da Saúde); Censo 2022 e CNEFE (IBGE); lista oficial de internações evitáveis (Portaria SAS/MS nº 221/2008). Cobertura da Saúde da Família: <a href="https://tribunadosertao.com.br/rj-em-foco/2026/07/28/947980-duque-de-caxias-conta-com-tres-novas-clinicas-da-familia">notícia de jul/2026</a>. Código e metodologia completa no GitHub do projeto.</p></footer>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,d=0)=>Number(x).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(a,b)=>Math.round((b/a-1)*100);
+const sg=x=>(x>0?'+':'')+x+'%';
+const DN=['1º Duque de Caxias','2º Campos Elyseos','3º Imbariê','4º Xerém'];
+const row=(l,w,v,c='')=>`<div class="row ${c}"><span>${l}</span><div class="bar"><i style="width:${Math.max(0,Math.min(100,w))}%"></i></div><span class="v">${v}</span></div>`;
+fetch('dados.json').then(r=>r.json()).then(go).catch(()=>{$('erro').style.display='block'});
+function go(d){
+const A=d.tendencia.anual,a0=A[0],a3=A[A.length-1],M=d.municipio;
+$('figs').innerHTML=[[sg(pct(a0.icsap,a3.icsap)),'internações evitáveis, 2023 → 2026',1],[sg(pct(a0.total,a3.total)),'todas as internações, mesmo período',0]]
+ .map(f=>`<div class="fig${f[2]?' k':''}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+const mx=Math.max(...A.map(a=>a.icsap));
+$('yr').innerHTML=A.map(a=>`<div><b>${fmt(a.icsap)}</b><i style="height:${a.icsap/mx*80}%"></i><span>${a.ano}</span></div>`).join('');
+// Caxias
+$('pop').textContent=fmt(Math.round(M.populacao/1000))+' mil';
+const B=d.bairros.filter(b=>b.indicadores),pt=B.reduce((s,b)=>s+b.populacao,0);
+const w=k=>B.reduce((s,b)=>s+b.indicadores[k]*b.populacao,0)/pt;
+const big=B.filter(b=>b.populacao>=5000),pior=k=>big.reduce((m,b)=>b.indicadores[k]>m.indicadores[k]?b:m);
+const pa=pior('sem_agua');
+$('cx').innerHTML=[[fmt(w('sem_agua'),0)+'%','das casas não recebem água da rede geral'],[fmt(w('esgoto_inad'),0)+'%','sem esgoto ligado à rede'],[fmt(w('sem_lixo'),0)+'%','sem coleta de lixo na porta'],[fmt(w('analfab'),1)+'%','dos adultos não sabem ler e escrever']]
+ .map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')+`<p class="note" style="grid-column:1/-1;margin:0">No bairro ${esc(pa.bairro)}, ${fmt(pa.indicadores.sem_agua,0)}% das casas não recebem água da rede geral.</p>`;
+const DP=d.distritos,dmx=Math.max(...DP.map(x=>x.pop));
+$('dpop').innerHTML=DP.map(x=>row(DN[x.distrito_num-1],x.pop/dmx*100,fmt(Math.round(x.pop/1000))+' mil')).join('');
+$('porque').textContent=`Em Caxias, são cerca de ${fmt(M.icsap_ano)} internações evitáveis por ano, que custam ao SUS R$ ${fmt(M.valor_ano/1e6,1)} milhões. Cada uma é uma pessoa afastada de casa e do trabalho, muitas vezes por dias, e um leito a menos para quem precisa de cirurgia ou emergência.`;
+// distritos e bairros
+const T=Object.fromEntries(d.tendencia.distritos.map(x=>[x.distrito_num,x]));
+let sel=2;
+const drawB=()=>{
+ $('dist').innerHTML=DP.map(x=>{const t=T[x.distrito_num];return `<button aria-pressed="${x.distrito_num===sel}" data-k="${x.distrito_num}"><span class="nm">${DN[x.distrito_num-1]}</span><div class="bar"><i style="width:${x.taxa/80*100}%"></i></div><span class="v">${fmt(x.taxa,0)}</span><span class="d">${sg(pct(t.a2023,t.a2026))}</span></button>`}).join('');
+ const bs=d.bairros.filter(b=>b.distrito_num===sel).sort((a,b)=>(b.taxa_pad??-1)-(a.taxa_pad??-1));
+ $('btit').textContent='Bairros de '+DN[sel-1]+': internações evitáveis por 10 mil moradores por ano';
+ $('bt').innerHTML='<div class="h">Bairro</div><div class="h" style="text-align:right">Moradores</div><div class="h">Taxa</div>'+bs.map(b=>`<div>${esc(b.bairro)}</div><div class="n">${fmt(b.populacao)}</div>`+(b.taxa_pad==null?'<div class="sup">oculto: menos de 10 casos</div>':`<div class="cell"><div class="bar"><i style="width:${b.taxa_pad/110*100}%"></i></div><span class="v">${fmt(b.taxa_pad,0)}</span></div>`)).join('');
+};
+$('dist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.k;drawB()}});
+drawB();
+// doenças
+const G=d.tendencia.grupos.map(g=>[g.grupo,pct(g.a2023,g.a2026)]).sort((a,b)=>a[1]-b[1]);
+$('grp').innerHTML=G.map(g=>row(esc(g[0]),Math.abs(g[1])/60*100,sg(g[1]),g[1]<0?'hot':'up')).join('');
+// vulnerabilidade
+const V=d.vulnerabilidade;
+$('hip').textContent=`Resultado: os bairros mais vulneráveis internam praticamente o mesmo que os menos vulneráveis (razão de ${fmt(V.razao_alta_baixa,2)}, com margem estatística de ${fmt(V.ic95[0],2)} a ${fmt(V.ic95[1],2)}).`;
+const tm=Math.max(...V.grupos.map(g=>g.taxa_pad));
+$('ter').innerHTML='<p style="font-weight:600;margin:0 0 4px">Internações evitáveis por 10 mil moradores por ano, ajustadas por idade</p>'+V.grupos.map(g=>row(g.grupo+' vulnerabilidade',g.taxa_pad/tm*100,fmt(g.taxa_pad,0),g.grupo==='Alta'?'hot':'')).join('')+`<p class="note" style="margin:4px 0 0">${V.grupos.map(g=>g.grupo+': '+g.bairros+' bairros').join(' · ')}</p>`;
+// endereço
+const Q=d.qualidade,ch=Q.status.find(s=>s.cep_status==='cep_hospital');
+$('pcth').textContent=fmt(ch.pct,0)+'%';
+const cmax=Q.ceps_hospital[0].n;
+$('cep').innerHTML=Q.ceps_hospital.map(c=>`<div class="row hot" style="grid-template-columns:7em minmax(0,1fr) 8em"><span>${esc(c.cep.slice(0,5)+'-'+c.cep.slice(5))}</span><div class="bar"><i style="width:${c.n/cmax*100}%"></i></div><span class="v">${fmt(c.n)} · ${fmt(c.pct_um_hospital)}%</span></div>`).join('')+`<p class="note" style="margin:4px 0 0">Para comparar: um CEP comum tem em média ${fmt(Q.mediana_por_cep)} internações no período inteiro (mediana).</p>`;
+const SN={ok:'Bairro identificado',cep_hospital:'CEP do hospital',nao_localizado:'CEP fora do cadastro do IBGE',generico:'CEP genérico da cidade',ambiguo:'CEP de rodovia'};
+$('st').innerHTML=Q.status.map(s=>row(SN[s.cep_status]||esc(s.cep_status),s.pct,fmt(s.pct,1)+'%',s.cep_status==='cep_hospital'?'hot':'')).join('');
+// pipeline
+const P=d.pipeline,ok=Q.status.find(s=>s.cep_status==='ok');
+$('pipe').innerHTML=[[fmt(P.linhas_rj/1e6,1)+' mi','internações no estado do Rio','46 arquivos mensais do SUS'],[fmt(Q.total),'de moradores de Caxias','sem duplicatas'],[fmt(M.pct_icsap,1)+'%','eram evitáveis','lista oficial do Ministério da Saúde'],[fmt(ok.pct,0)+'%','com bairro confiável','depois do tratamento do endereço'],['41','bairros, 4 distritos','limites oficiais do IBGE']]
+ .map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span><em>${p[2]}</em></div>`).join('');
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1920 @@
+{
+ "qualidade": {
+  "total": 194608,
+  "status": [
+   {
+    "cep_status": "ok",
+    "n": 149746,
+    "pct": 76.9
+   },
+   {
+    "cep_status": "cep_hospital",
+    "n": 31697,
+    "pct": 16.3
+   },
+   {
+    "cep_status": "nao_localizado",
+    "n": 7378,
+    "pct": 3.8
+   },
+   {
+    "cep_status": "generico",
+    "n": 3374,
+    "pct": 1.7
+   },
+   {
+    "cep_status": "ambiguo",
+    "n": 2413,
+    "pct": 1.2
+   }
+  ],
+  "ceps_hospital": [
+   {
+    "cep": "25240050",
+    "n": 15999,
+    "pct_um_hospital": 99.0
+   },
+   {
+    "cep": "25213005",
+    "n": 8515,
+    "pct_um_hospital": 99.0
+   },
+   {
+    "cep": "25212390",
+    "n": 2387,
+    "pct_um_hospital": 78.0
+   },
+   {
+    "cep": "25015090",
+    "n": 2280,
+    "pct_um_hospital": 100.0
+   },
+   {
+    "cep": "25085009",
+    "n": 1736,
+    "pct_um_hospital": 85.0
+   }
+  ],
+  "mediana_por_cep": 22.0,
+  "mensal": [
+   {
+    "mes": "2023-01",
+    "n": 4544,
+    "icsap": 545.0
+   },
+   {
+    "mes": "2023-02",
+    "n": 4105,
+    "icsap": 564.0
+   },
+   {
+    "mes": "2023-03",
+    "n": 4970,
+    "icsap": 626.0
+   },
+   {
+    "mes": "2023-04",
+    "n": 4488,
+    "icsap": 670.0
+   },
+   {
+    "mes": "2023-05",
+    "n": 4883,
+    "icsap": 663.0
+   },
+   {
+    "mes": "2023-06",
+    "n": 4625,
+    "icsap": 662.0
+   },
+   {
+    "mes": "2023-07",
+    "n": 4613,
+    "icsap": 620.0
+   },
+   {
+    "mes": "2023-08",
+    "n": 4770,
+    "icsap": 605.0
+   },
+   {
+    "mes": "2023-09",
+    "n": 4580,
+    "icsap": 658.0
+   },
+   {
+    "mes": "2023-10",
+    "n": 4720,
+    "icsap": 628.0
+   },
+   {
+    "mes": "2023-11",
+    "n": 4201,
+    "icsap": 548.0
+   },
+   {
+    "mes": "2023-12",
+    "n": 4080,
+    "icsap": 521.0
+   },
+   {
+    "mes": "2024-01",
+    "n": 4497,
+    "icsap": 583.0
+   },
+   {
+    "mes": "2024-02",
+    "n": 4247,
+    "icsap": 464.0
+   },
+   {
+    "mes": "2024-03",
+    "n": 4620,
+    "icsap": 605.0
+   },
+   {
+    "mes": "2024-04",
+    "n": 4526,
+    "icsap": 605.0
+   },
+   {
+    "mes": "2024-05",
+    "n": 4457,
+    "icsap": 560.0
+   },
+   {
+    "mes": "2024-06",
+    "n": 4324,
+    "icsap": 566.0
+   },
+   {
+    "mes": "2024-07",
+    "n": 4354,
+    "icsap": 548.0
+   },
+   {
+    "mes": "2024-08",
+    "n": 4227,
+    "icsap": 571.0
+   },
+   {
+    "mes": "2024-09",
+    "n": 4311,
+    "icsap": 495.0
+   },
+   {
+    "mes": "2024-10",
+    "n": 4413,
+    "icsap": 543.0
+   },
+   {
+    "mes": "2024-11",
+    "n": 4024,
+    "icsap": 482.0
+   },
+   {
+    "mes": "2024-12",
+    "n": 3996,
+    "icsap": 511.0
+   },
+   {
+    "mes": "2025-01",
+    "n": 4250,
+    "icsap": 526.0
+   },
+   {
+    "mes": "2025-02",
+    "n": 3841,
+    "icsap": 467.0
+   },
+   {
+    "mes": "2025-03",
+    "n": 4060,
+    "icsap": 500.0
+   },
+   {
+    "mes": "2025-04",
+    "n": 4063,
+    "icsap": 499.0
+   },
+   {
+    "mes": "2025-05",
+    "n": 4439,
+    "icsap": 597.0
+   },
+   {
+    "mes": "2025-06",
+    "n": 4167,
+    "icsap": 557.0
+   },
+   {
+    "mes": "2025-07",
+    "n": 4077,
+    "icsap": 474.0
+   },
+   {
+    "mes": "2025-08",
+    "n": 4050,
+    "icsap": 541.0
+   },
+   {
+    "mes": "2025-09",
+    "n": 4098,
+    "icsap": 482.0
+   },
+   {
+    "mes": "2025-10",
+    "n": 3978,
+    "icsap": 475.0
+   },
+   {
+    "mes": "2025-11",
+    "n": 4012,
+    "icsap": 518.0
+   },
+   {
+    "mes": "2025-12",
+    "n": 3896,
+    "icsap": 402.0
+   },
+   {
+    "mes": "2026-01",
+    "n": 4259,
+    "icsap": 510.0
+   },
+   {
+    "mes": "2026-02",
+    "n": 3718,
+    "icsap": 366.0
+   },
+   {
+    "mes": "2026-03",
+    "n": 4565,
+    "icsap": 464.0
+   },
+   {
+    "mes": "2026-04",
+    "n": 4286,
+    "icsap": 422.0
+   },
+   {
+    "mes": "2026-05",
+    "n": 4509,
+    "icsap": 508.0
+   },
+   {
+    "mes": "2026-06",
+    "n": 4451,
+    "icsap": 498.0
+   },
+   {
+    "mes": "2026-07",
+    "n": 4705,
+    "icsap": 509.0
+   },
+   {
+    "mes": "2026-08",
+    "n": 3837,
+    "icsap": 438.0
+   },
+   {
+    "mes": "2026-09",
+    "n": 2854,
+    "icsap": 331.0
+   },
+   {
+    "mes": "2026-10",
+    "n": 1918,
+    "icsap": 258.0
+   }
+  ]
+ },
+ "distritos": [
+  {
+   "distrito_num": 1,
+   "distrito": "Duque de Caxias",
+   "n": 5854,
+   "valor": 6921295.200000004,
+   "obitos": 503.0,
+   "fora_caxias": 0.2705842159,
+   "pop": 298562.0,
+   "taxa": 65.4
+  },
+  {
+   "distrito_num": 2,
+   "distrito": "Campos Elyseos",
+   "n": 5747,
+   "valor": 6499941.330000003,
+   "obitos": 536.0,
+   "fora_caxias": 0.1891421611,
+   "pop": 264013.0,
+   "taxa": 72.6
+  },
+  {
+   "distrito_num": 3,
+   "distrito": "Imbariê",
+   "n": 3196,
+   "valor": 3489211.960000001,
+   "obitos": 263.0,
+   "fora_caxias": 0.2187108886,
+   "pop": 161800.0,
+   "taxa": 65.8
+  },
+  {
+   "distrito_num": 4,
+   "distrito": "Xerém",
+   "n": 1399,
+   "valor": 1662883.3000000003,
+   "obitos": 136.0,
+   "fora_caxias": 0.1593995711,
+   "pop": 81049.0,
+   "taxa": 57.5
+  }
+ ],
+ "bairros": [
+  {
+   "cd_bairro": "3301702010",
+   "bairro": "Vila São Luís",
+   "distrito_num": 1,
+   "populacao": 24813,
+   "n": 673.0,
+   "taxa": 90.4,
+   "indice": 3.2,
+   "grupo": "Baixa",
+   "taxa_pad": 90.1,
+   "indicadores": {
+    "sem_agua": 16.4,
+    "esgoto_inad": 1.0,
+    "sem_lixo": 0.3,
+    "sem_banheiro": 0.0,
+    "analfab": 2.0
+   }
+  },
+  {
+   "cd_bairro": "3301702005",
+   "bairro": "Periquito",
+   "distrito_num": 1,
+   "populacao": 18036,
+   "n": 402.0,
+   "taxa": 74.3,
+   "indice": 10.7,
+   "grupo": "Baixa",
+   "taxa_pad": 73.3,
+   "indicadores": {
+    "sem_agua": 4.3,
+    "esgoto_inad": 4.6,
+    "sem_lixo": 18.5,
+    "sem_banheiro": 0.0,
+    "analfab": 2.7
+   }
+  },
+  {
+   "cd_bairro": "3301702006",
+   "bairro": "Centenário",
+   "distrito_num": 1,
+   "populacao": 17342,
+   "n": 374.0,
+   "taxa": 71.9,
+   "indice": 5.1,
+   "grupo": "Baixa",
+   "taxa_pad": 72.8,
+   "indicadores": {
+    "sem_agua": 9.5,
+    "esgoto_inad": 1.7,
+    "sem_lixo": 3.5,
+    "sem_banheiro": 0.0,
+    "analfab": 2.6
+   }
+  },
+  {
+   "cd_bairro": "3301702008",
+   "bairro": "Gramacho",
+   "distrito_num": 1,
+   "populacao": 49207,
+   "n": 1004.0,
+   "taxa": 68.0,
+   "indice": 5.9,
+   "grupo": "Baixa",
+   "taxa_pad": 68.0,
+   "indicadores": {
+    "sem_agua": 25.5,
+    "esgoto_inad": 8.3,
+    "sem_lixo": 5.5,
+    "sem_banheiro": 0.2,
+    "analfab": 3.6
+   }
+  },
+  {
+   "cd_bairro": "3301702001",
+   "bairro": "Parque Duque",
+   "distrito_num": 1,
+   "populacao": 39850,
+   "n": 811.0,
+   "taxa": 67.8,
+   "indice": 9.1,
+   "grupo": "Baixa",
+   "taxa_pad": 67.9,
+   "indicadores": {
+    "sem_agua": 19.8,
+    "esgoto_inad": 10.1,
+    "sem_lixo": 11.5,
+    "sem_banheiro": 0.1,
+    "analfab": 3.6
+   }
+  },
+  {
+   "cd_bairro": "3301702003",
+   "bairro": "Centro",
+   "distrito_num": 1,
+   "populacao": 22547,
+   "n": 432.0,
+   "taxa": 63.9,
+   "indice": 14.3,
+   "grupo": "Média",
+   "taxa_pad": 62.1,
+   "indicadores": {
+    "sem_agua": 2.9,
+    "esgoto_inad": 1.9,
+    "sem_lixo": 19.7,
+    "sem_banheiro": 0.0,
+    "analfab": 4.6
+   }
+  },
+  {
+   "cd_bairro": "3301702009",
+   "bairro": "Doutor Laureano",
+   "distrito_num": 1,
+   "populacao": 38863,
+   "n": 734.0,
+   "taxa": 63.0,
+   "indice": 5.9,
+   "grupo": "Baixa",
+   "taxa_pad": 61.7,
+   "indicadores": {
+    "sem_agua": 34.3,
+    "esgoto_inad": 1.9,
+    "sem_lixo": 0.8,
+    "sem_banheiro": 0.0,
+    "analfab": 2.5
+   }
+  },
+  {
+   "cd_bairro": "3301702007",
+   "bairro": "Olavo Bilac",
+   "distrito_num": 1,
+   "populacao": 34543,
+   "n": 600.0,
+   "taxa": 57.9,
+   "indice": 5.8,
+   "grupo": "Baixa",
+   "taxa_pad": 59.0,
+   "indicadores": {
+    "sem_agua": 3.4,
+    "esgoto_inad": 3.2,
+    "sem_lixo": 4.4,
+    "sem_banheiro": 0.0,
+    "analfab": 2.8
+   }
+  },
+  {
+   "cd_bairro": "3301702004",
+   "bairro": "Bar dos Cavalheiros",
+   "distrito_num": 1,
+   "populacao": 37735,
+   "n": 632.0,
+   "taxa": 55.8,
+   "indice": 5.5,
+   "grupo": "Baixa",
+   "taxa_pad": 55.9,
+   "indicadores": {
+    "sem_agua": 10.3,
+    "esgoto_inad": 2.5,
+    "sem_lixo": 4.3,
+    "sem_banheiro": 0.0,
+    "analfab": 2.5
+   }
+  },
+  {
+   "cd_bairro": "3301702011",
+   "bairro": "Parque Sarapuí",
+   "distrito_num": 1,
+   "populacao": 1305,
+   "n": 17.0,
+   "taxa": 43.4,
+   "indice": 2.9,
+   "grupo": "Baixa",
+   "taxa_pad": 66.3,
+   "indicadores": {
+    "sem_agua": 16.7,
+    "esgoto_inad": 3.8,
+    "sem_lixo": 0.6,
+    "sem_banheiro": 0.0,
+    "analfab": 1.5
+   }
+  },
+  {
+   "cd_bairro": "3301702002",
+   "bairro": "Vinte e Cinco de Agosto",
+   "distrito_num": 1,
+   "populacao": 14321,
+   "n": 175.0,
+   "taxa": 40.7,
+   "indice": 0.0,
+   "grupo": "Baixa",
+   "taxa_pad": 38.5,
+   "indicadores": {
+    "sem_agua": 4.0,
+    "esgoto_inad": 0.3,
+    "sem_lixo": 1.0,
+    "sem_banheiro": 0.0,
+    "analfab": 0.9
+   }
+  },
+  {
+   "cd_bairro": "3301702021",
+   "bairro": "Saracuruna",
+   "distrito_num": 2,
+   "populacao": 44560,
+   "n": 1208.0,
+   "taxa": 90.4,
+   "indice": 15.1,
+   "grupo": "Média",
+   "taxa_pad": 92.5,
+   "indicadores": {
+    "sem_agua": 69.7,
+    "esgoto_inad": 8.9,
+    "sem_lixo": 3.9,
+    "sem_banheiro": 0.0,
+    "analfab": 4.5
+   }
+  },
+  {
+   "cd_bairro": "3301702015",
+   "bairro": "Pilar",
+   "distrito_num": 2,
+   "populacao": 30035,
+   "n": 783.0,
+   "taxa": 86.9,
+   "indice": 10.3,
+   "grupo": "Baixa",
+   "taxa_pad": 89.3,
+   "indicadores": {
+    "sem_agua": 17.8,
+    "esgoto_inad": 7.2,
+    "sem_lixo": 5.4,
+    "sem_banheiro": 0.0,
+    "analfab": 3.7
+   }
+  },
+  {
+   "cd_bairro": "3301702016",
+   "bairro": "Campos Elíseos",
+   "distrito_num": 2,
+   "populacao": 16494,
+   "n": 408.0,
+   "taxa": 82.5,
+   "indice": 18.1,
+   "grupo": "Média",
+   "taxa_pad": 85.8,
+   "indicadores": {
+    "sem_agua": 64.5,
+    "esgoto_inad": 12.3,
+    "sem_lixo": 7.7,
+    "sem_banheiro": 0.0,
+    "analfab": 4.7
+   }
+  },
+  {
+   "cd_bairro": "3301702013",
+   "bairro": "Parque Fluminense",
+   "distrito_num": 2,
+   "populacao": 29978,
+   "n": 641.0,
+   "taxa": 71.3,
+   "indice": 12.0,
+   "grupo": "Baixa",
+   "taxa_pad": 71.4,
+   "indicadores": {
+    "sem_agua": 41.7,
+    "esgoto_inad": 5.5,
+    "sem_lixo": 5.6,
+    "sem_banheiro": 0.0,
+    "analfab": 3.9
+   }
+  },
+  {
+   "cd_bairro": "3301702014",
+   "bairro": "São Bento",
+   "distrito_num": 2,
+   "populacao": 27604,
+   "n": 559.0,
+   "taxa": 67.5,
+   "indice": 17.9,
+   "grupo": "Média",
+   "taxa_pad": 69.1,
+   "indicadores": {
+    "sem_agua": 16.0,
+    "esgoto_inad": 19.5,
+    "sem_lixo": 14.6,
+    "sem_banheiro": 0.0,
+    "analfab": 4.4
+   }
+  },
+  {
+   "cd_bairro": "3301702012",
+   "bairro": "Vila São José",
+   "distrito_num": 2,
+   "populacao": 32167,
+   "n": 647.0,
+   "taxa": 67.0,
+   "indice": 24.9,
+   "grupo": "Alta",
+   "taxa_pad": 67.4,
+   "indicadores": {
+    "sem_agua": 32.2,
+    "esgoto_inad": 16.4,
+    "sem_lixo": 30.1,
+    "sem_banheiro": 0.0,
+    "analfab": 5.1
+   }
+  },
+  {
+   "cd_bairro": "3301702018",
+   "bairro": "Figueira",
+   "distrito_num": 2,
+   "populacao": 16511,
+   "n": 320.0,
+   "taxa": 64.6,
+   "indice": 19.9,
+   "grupo": "Alta",
+   "taxa_pad": 67.3,
+   "indicadores": {
+    "sem_agua": 7.9,
+    "esgoto_inad": 25.3,
+    "sem_lixo": 16.0,
+    "sem_banheiro": 0.0,
+    "analfab": 4.6
+   }
+  },
+  {
+   "cd_bairro": "3301702020",
+   "bairro": "Cangulo",
+   "distrito_num": 2,
+   "populacao": 12042,
+   "n": 222.0,
+   "taxa": 61.5,
+   "indice": 20.8,
+   "grupo": "Alta",
+   "taxa_pad": 64.9,
+   "indicadores": {
+    "sem_agua": 43.3,
+    "esgoto_inad": 15.1,
+    "sem_lixo": 24.0,
+    "sem_banheiro": 0.0,
+    "analfab": 3.8
+   }
+  },
+  {
+   "cd_bairro": "3301702019",
+   "bairro": "Jardim Primavera",
+   "distrito_num": 2,
+   "populacao": 40270,
+   "n": 731.0,
+   "taxa": 60.5,
+   "indice": 12.6,
+   "grupo": "Baixa",
+   "taxa_pad": 62.0,
+   "indicadores": {
+    "sem_agua": 61.6,
+    "esgoto_inad": 8.6,
+    "sem_lixo": 5.6,
+    "sem_banheiro": 0.0,
+    "analfab": 3.0
+   }
+  },
+  {
+   "cd_bairro": "3301702023",
+   "bairro": "Chácaras Arcampo",
+   "distrito_num": 2,
+   "populacao": 14352,
+   "n": 228.0,
+   "taxa": 53.0,
+   "indice": 16.0,
+   "grupo": "Média",
+   "taxa_pad": 54.5,
+   "indicadores": {
+    "sem_agua": 60.7,
+    "esgoto_inad": 8.1,
+    "sem_lixo": 9.0,
+    "sem_banheiro": 0.0,
+    "analfab": 4.2
+   }
+  },
+  {
+   "cd_bairro": "3301702025",
+   "bairro": "Santa Cruz da Serra",
+   "distrito_num": 3,
+   "populacao": 25740,
+   "n": 597.0,
+   "taxa": 77.3,
+   "indice": 17.2,
+   "grupo": "Média",
+   "taxa_pad": 77.8,
+   "indicadores": {
+    "sem_agua": 52.3,
+    "esgoto_inad": 14.0,
+    "sem_lixo": 12.0,
+    "sem_banheiro": 0.0,
+    "analfab": 3.8
+   }
+  },
+  {
+   "cd_bairro": "3301702030",
+   "bairro": "Barro Branco",
+   "distrito_num": 3,
+   "populacao": 19506,
+   "n": 440.0,
+   "taxa": 75.2,
+   "indice": 19.1,
+   "grupo": "Média",
+   "taxa_pad": 74.9,
+   "indicadores": {
+    "sem_agua": 84.5,
+    "esgoto_inad": 7.1,
+    "sem_lixo": 12.3,
+    "sem_banheiro": 0.0,
+    "analfab": 4.5
+   }
+  },
+  {
+   "cd_bairro": "3301702026",
+   "bairro": "Imbariê",
+   "distrito_num": 3,
+   "populacao": 29773,
+   "n": 668.0,
+   "taxa": 74.8,
+   "indice": 17.1,
+   "grupo": "Média",
+   "taxa_pad": 75.5,
+   "indicadores": {
+    "sem_agua": 88.5,
+    "esgoto_inad": 12.0,
+    "sem_lixo": 2.6,
+    "sem_banheiro": 0.0,
+    "analfab": 4.2
+   }
+  },
+  {
+   "cd_bairro": "3301702031",
+   "bairro": "Santa Lúcia",
+   "distrito_num": 3,
+   "populacao": 16449,
+   "n": 315.0,
+   "taxa": 63.8,
+   "indice": 17.8,
+   "grupo": "Média",
+   "taxa_pad": 63.6,
+   "indicadores": {
+    "sem_agua": 94.4,
+    "esgoto_inad": 13.9,
+    "sem_lixo": 2.2,
+    "sem_banheiro": 0.0,
+    "analfab": 4.2
+   }
+  },
+  {
+   "cd_bairro": "3301702032",
+   "bairro": "Parada Angélica",
+   "distrito_num": 3,
+   "populacao": 16259,
+   "n": 306.0,
+   "taxa": 62.7,
+   "indice": 19.2,
+   "grupo": "Média",
+   "taxa_pad": 62.5,
+   "indicadores": {
+    "sem_agua": 94.3,
+    "esgoto_inad": 17.0,
+    "sem_lixo": 5.8,
+    "sem_banheiro": 0.1,
+    "analfab": 4.8
+   }
+  },
+  {
+   "cd_bairro": "3301702028",
+   "bairro": "Jardim Anhangá",
+   "distrito_num": 3,
+   "populacao": 12286,
+   "n": 230.0,
+   "taxa": 62.4,
+   "indice": 20.7,
+   "grupo": "Alta",
+   "taxa_pad": 60.1,
+   "indicadores": {
+    "sem_agua": 88.4,
+    "esgoto_inad": 17.9,
+    "sem_lixo": 3.8,
+    "sem_banheiro": 0.0,
+    "analfab": 5.0
+   }
+  },
+  {
+   "cd_bairro": "3301702027",
+   "bairro": "Parada Morabi",
+   "distrito_num": 3,
+   "populacao": 2851,
+   "n": 48.0,
+   "taxa": 56.1,
+   "indice": 20.5,
+   "grupo": "Alta",
+   "taxa_pad": 57.8,
+   "indicadores": {
+    "sem_agua": 94.7,
+    "esgoto_inad": 3.2,
+    "sem_lixo": 2.2,
+    "sem_banheiro": 0.0,
+    "analfab": 6.9
+   }
+  },
+  {
+   "cd_bairro": "3301702033",
+   "bairro": "Taquara",
+   "distrito_num": 3,
+   "populacao": 11658,
+   "n": 188.0,
+   "taxa": 53.8,
+   "indice": 16.5,
+   "grupo": "Média",
+   "taxa_pad": 55.7,
+   "indicadores": {
+    "sem_agua": 88.1,
+    "esgoto_inad": 19.3,
+    "sem_lixo": 2.0,
+    "sem_banheiro": 0.0,
+    "analfab": 3.1
+   }
+  },
+  {
+   "cd_bairro": "3301702029",
+   "bairro": "Cidade Parque Paulista",
+   "distrito_num": 3,
+   "populacao": 27210,
+   "n": 404.0,
+   "taxa": 49.5,
+   "indice": 13.0,
+   "grupo": "Baixa",
+   "taxa_pad": 49.7,
+   "indicadores": {
+    "sem_agua": 75.8,
+    "esgoto_inad": 5.8,
+    "sem_lixo": 2.2,
+    "sem_banheiro": 0.0,
+    "analfab": 3.6
+   }
+  },
+  {
+   "cd_bairro": "3301702500",
+   "bairro": "Alto da Serra",
+   "distrito_num": 3,
+   "populacao": 68,
+   "n": null,
+   "taxa": null,
+   "indice": 100.0,
+   "grupo": "Alta",
+   "taxa_pad": null,
+   "indicadores": {
+    "sem_agua": 100.0,
+    "esgoto_inad": 100.0,
+    "sem_lixo": 88.9,
+    "sem_banheiro": 0.0,
+    "analfab": 18.0
+   }
+  },
+  {
+   "cd_bairro": "3301702017",
+   "bairro": "Cidade dos Meninos",
+   "distrito_num": 4,
+   "populacao": 2440,
+   "n": 54.0,
+   "taxa": 73.8,
+   "indice": 45.6,
+   "grupo": "Alta",
+   "taxa_pad": 78.1,
+   "indicadores": {
+    "sem_agua": 53.0,
+    "esgoto_inad": 73.2,
+    "sem_lixo": 38.4,
+    "sem_banheiro": 0.0,
+    "analfab": 5.3
+   }
+  },
+  {
+   "cd_bairro": "3301702036",
+   "bairro": "Amapá",
+   "distrito_num": 4,
+   "populacao": 8100,
+   "n": 179.0,
+   "taxa": 73.7,
+   "indice": 25.4,
+   "grupo": "Alta",
+   "taxa_pad": 76.9,
+   "indicadores": {
+    "sem_agua": 3.8,
+    "esgoto_inad": 21.6,
+    "sem_lixo": 28.9,
+    "sem_banheiro": 0.0,
+    "analfab": 5.9
+   }
+  },
+  {
+   "cd_bairro": "3301702037",
+   "bairro": "Capivari",
+   "distrito_num": 4,
+   "populacao": 1678,
+   "n": 37.0,
+   "taxa": 73.5,
+   "indice": 23.1,
+   "grupo": "Alta",
+   "taxa_pad": 73.9,
+   "indicadores": {
+    "sem_agua": 9.8,
+    "esgoto_inad": 21.2,
+    "sem_lixo": 13.9,
+    "sem_banheiro": 0.0,
+    "analfab": 6.9
+   }
+  },
+  {
+   "cd_bairro": "3301702024",
+   "bairro": "Parque Eldorado",
+   "distrito_num": 4,
+   "populacao": 8981,
+   "n": 195.0,
+   "taxa": 72.4,
+   "indice": 27.3,
+   "grupo": "Alta",
+   "taxa_pad": 71.6,
+   "indicadores": {
+    "sem_agua": 72.5,
+    "esgoto_inad": 21.5,
+    "sem_lixo": 18.0,
+    "sem_banheiro": 0.0,
+    "analfab": 6.0
+   }
+  },
+  {
+   "cd_bairro": "3301702040",
+   "bairro": "Xerém",
+   "distrito_num": 4,
+   "populacao": 19861,
+   "n": 370.0,
+   "taxa": 62.1,
+   "indice": 19.6,
+   "grupo": "Média",
+   "taxa_pad": 61.3,
+   "indicadores": {
+    "sem_agua": 47.3,
+    "esgoto_inad": 29.4,
+    "sem_lixo": 6.7,
+    "sem_banheiro": 0.0,
+    "analfab": 4.0
+   }
+  },
+  {
+   "cd_bairro": "3301702034",
+   "bairro": "Santo Antônio",
+   "distrito_num": 4,
+   "populacao": 9956,
+   "n": 178.0,
+   "taxa": 59.6,
+   "indice": 23.2,
+   "grupo": "Alta",
+   "taxa_pad": 61.5,
+   "indicadores": {
+    "sem_agua": 79.2,
+    "esgoto_inad": 31.4,
+    "sem_lixo": 13.8,
+    "sem_banheiro": 0.0,
+    "analfab": 3.1
+   }
+  },
+  {
+   "cd_bairro": "3301702022",
+   "bairro": "Chácaras Rio-Petrópolis",
+   "distrito_num": 4,
+   "populacao": 13583,
+   "n": 197.0,
+   "taxa": 48.3,
+   "indice": 31.4,
+   "grupo": "Alta",
+   "taxa_pad": 51.1,
+   "indicadores": {
+    "sem_agua": 40.4,
+    "esgoto_inad": 35.6,
+    "sem_lixo": 27.4,
+    "sem_banheiro": 0.0,
+    "analfab": 5.7
+   }
+  },
+  {
+   "cd_bairro": "3301702039",
+   "bairro": "Mantiquira",
+   "distrito_num": 4,
+   "populacao": 13877,
+   "n": 171.0,
+   "taxa": 41.1,
+   "indice": 17.8,
+   "grupo": "Média",
+   "taxa_pad": 42.3,
+   "indicadores": {
+    "sem_agua": 51.2,
+    "esgoto_inad": 21.6,
+    "sem_lixo": 11.4,
+    "sem_banheiro": 0.0,
+    "analfab": 3.2
+   }
+  },
+  {
+   "cd_bairro": "3301702035",
+   "bairro": "Meio da Serra",
+   "distrito_num": 4,
+   "populacao": 2414,
+   "n": 18.0,
+   "taxa": 24.9,
+   "indice": 31.1,
+   "grupo": "Alta",
+   "taxa_pad": 28.6,
+   "indicadores": {
+    "sem_agua": 41.8,
+    "esgoto_inad": 44.7,
+    "sem_lixo": 37.1,
+    "sem_banheiro": 0.0,
+    "analfab": 2.8
+   }
+  },
+  {
+   "cd_bairro": "3301702038",
+   "bairro": "Lamarão",
+   "distrito_num": 4,
+   "populacao": 159,
+   "n": null,
+   "taxa": null,
+   "indice": 57.6,
+   "grupo": "Alta",
+   "taxa_pad": null,
+   "indicadores": {
+    "sem_agua": 40.7,
+    "esgoto_inad": 64.8,
+    "sem_lixo": 57.4,
+    "sem_banheiro": 0.0,
+    "analfab": 9.6
+   }
+  }
+ ],
+ "municipio": {
+  "icsap_ano": 6627,
+  "valor_ano": 7491514,
+  "taxa": 82.3,
+  "populacao": 805424,
+  "pct_localizado": 81.5,
+  "pct_icsap": 12.8,
+  "fora_caxias_todas": 25.1
+ },
+ "grupos": [
+  {
+   "distrito_num": 1,
+   "grupo": "Pneumonias bacterianas",
+   "n": 971
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Doenças cerebrovasculares",
+   "n": 892
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Insuficiência cardíaca",
+   "n": 762
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Infecção no rim e trato urinário",
+   "n": 528
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Infecção da pele e tecido subcutâneo",
+   "n": 523
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Doenças pulmonares",
+   "n": 442
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Doenças relacionadas ao pré-natal e parto",
+   "n": 332
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Diabetes mellitus",
+   "n": 324
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Gastroenterites infecciosas e complicações",
+   "n": 167
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Úlcera gastrointestinal",
+   "n": 167
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Preveníveis por imunização e condições sensíveis",
+   "n": 145
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Asma",
+   "n": 144
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Angina",
+   "n": 143
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Epilepsias",
+   "n": 100
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Hipertensão",
+   "n": 76
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Infecções de ouvido, nariz e garganta",
+   "n": 60
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Deficiências nutricionais",
+   "n": 35
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Doença inflamatória de órgãos pélvicos femininos",
+   "n": 32
+  },
+  {
+   "distrito_num": 1,
+   "grupo": "Anemia",
+   "n": 11
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Doenças cerebrovasculares",
+   "n": 1035
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Insuficiência cardíaca",
+   "n": 896
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Pneumonias bacterianas",
+   "n": 547
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Infecção no rim e trato urinário",
+   "n": 528
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Infecção da pele e tecido subcutâneo",
+   "n": 465
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Doenças pulmonares",
+   "n": 434
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Diabetes mellitus",
+   "n": 372
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Doenças relacionadas ao pré-natal e parto",
+   "n": 317
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Epilepsias",
+   "n": 236
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Úlcera gastrointestinal",
+   "n": 129
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Asma",
+   "n": 125
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Gastroenterites infecciosas e complicações",
+   "n": 123
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Preveníveis por imunização e condições sensíveis",
+   "n": 122
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Angina",
+   "n": 122
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Hipertensão",
+   "n": 98
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Deficiências nutricionais",
+   "n": 71
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Infecções de ouvido, nariz e garganta",
+   "n": 61
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Doença inflamatória de órgãos pélvicos femininos",
+   "n": 55
+  },
+  {
+   "distrito_num": 2,
+   "grupo": "Anemia",
+   "n": 11
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Doenças cerebrovasculares",
+   "n": 472
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Doenças pulmonares",
+   "n": 456
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Insuficiência cardíaca",
+   "n": 381
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Pneumonias bacterianas",
+   "n": 320
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Infecção no rim e trato urinário",
+   "n": 265
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Infecção da pele e tecido subcutâneo",
+   "n": 238
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Diabetes mellitus",
+   "n": 215
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Doenças relacionadas ao pré-natal e parto",
+   "n": 211
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Asma",
+   "n": 131
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Epilepsias",
+   "n": 116
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Úlcera gastrointestinal",
+   "n": 97
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Angina",
+   "n": 68
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Preveníveis por imunização e condições sensíveis",
+   "n": 67
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Gastroenterites infecciosas e complicações",
+   "n": 45
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Deficiências nutricionais",
+   "n": 32
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Hipertensão",
+   "n": 31
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Infecções de ouvido, nariz e garganta",
+   "n": 30
+  },
+  {
+   "distrito_num": 3,
+   "grupo": "Doença inflamatória de órgãos pélvicos femininos",
+   "n": 15
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Doenças cerebrovasculares",
+   "n": 234
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Insuficiência cardíaca",
+   "n": 213
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Infecção no rim e trato urinário",
+   "n": 165
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Infecção da pele e tecido subcutâneo",
+   "n": 142
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Pneumonias bacterianas",
+   "n": 107
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Diabetes mellitus",
+   "n": 104
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Doenças pulmonares",
+   "n": 97
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Doenças relacionadas ao pré-natal e parto",
+   "n": 83
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Angina",
+   "n": 56
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Úlcera gastrointestinal",
+   "n": 40
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Epilepsias",
+   "n": 33
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Preveníveis por imunização e condições sensíveis",
+   "n": 27
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Asma",
+   "n": 25
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Hipertensão",
+   "n": 18
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Gastroenterites infecciosas e complicações",
+   "n": 18
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Infecções de ouvido, nariz e garganta",
+   "n": 15
+  },
+  {
+   "distrito_num": 4,
+   "grupo": "Doença inflamatória de órgãos pélvicos femininos",
+   "n": 11
+  }
+ ],
+ "faixas": [
+  {
+   "faixa_etaria": "0-4",
+   "n": 5337
+  },
+  {
+   "faixa_etaria": "5-14",
+   "n": 1486
+  },
+  {
+   "faixa_etaria": "15-39",
+   "n": 2244
+  },
+  {
+   "faixa_etaria": "40-59",
+   "n": 3350
+  },
+  {
+   "faixa_etaria": "60+",
+   "n": 7464
+  }
+ ],
+ "evasao": [
+  {
+   "distrito_num": 1,
+   "fora_caxias": 27.1,
+   "fora_distrito": 49.2
+  },
+  {
+   "distrito_num": 2,
+   "fora_caxias": 18.9,
+   "fora_distrito": 56.0
+  },
+  {
+   "distrito_num": 3,
+   "fora_caxias": 21.9,
+   "fora_distrito": 60.8
+  },
+  {
+   "distrito_num": 4,
+   "fora_caxias": 15.9,
+   "fora_distrito": 100.0
+  }
+ ],
+ "destinos": [
+  {
+   "destino": "Duque de Caxias",
+   "n": 15749
+  },
+  {
+   "destino": "Rio de Janeiro",
+   "n": 2360
+  },
+  {
+   "destino": "Outros municípios",
+   "n": 1772
+  }
+ ],
+ "vulnerabilidade": {
+  "grupos": [
+   {
+    "grupo": "Baixa",
+    "bairros": 14,
+    "populacao": 403345,
+    "casos": 7981,
+    "taxa_pad": 65.8
+   },
+   {
+    "grupo": "Média",
+    "bairros": 13,
+    "populacao": 278547,
+    "casos": 5890,
+    "taxa_pad": 71.3
+   },
+   {
+    "grupo": "Alta",
+    "bairros": 14,
+    "populacao": 123205,
+    "casos": 2325,
+    "taxa_pad": 64.3
+   }
+  ],
+  "razao_alta_baixa": 0.98,
+  "ic95": [
+   0.93,
+   1.02
+  ],
+  "spearman": -0.01,
+  "bairros_no_teste": 39,
+  "variancia_explicada_pc1": 0.55,
+  "pesos": {
+   "sem_agua": 0.23,
+   "esgoto_inad": 0.56,
+   "sem_lixo": 0.56,
+   "sem_banheiro": -0.1,
+   "analfab": 0.55
+  }
+ },
+ "tendencia": {
+  "anual": [
+   {
+    "ano": 2023,
+    "total": 27615,
+    "icsap": 3730,
+    "valor_icsap": 3756514.0,
+    "pct_localizado": 74.8
+   },
+   {
+    "ano": 2024,
+    "total": 26671,
+    "icsap": 3383,
+    "valor_icsap": 3580444.0,
+    "pct_localizado": 78.1
+   },
+   {
+    "ano": 2025,
+    "total": 24820,
+    "icsap": 3146,
+    "valor_icsap": 3610967.0,
+    "pct_localizado": 79.1
+   },
+   {
+    "ano": 2026,
+    "total": 25788,
+    "icsap": 2768,
+    "valor_icsap": 3633036.0,
+    "pct_localizado": 78.5
+   }
+  ],
+  "mensal": [
+   {
+    "mes": "2023-01",
+    "icsap": 545,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-02",
+    "icsap": 564,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-03",
+    "icsap": 626,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-04",
+    "icsap": 670,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-05",
+    "icsap": 663,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-06",
+    "icsap": 662,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-07",
+    "icsap": 620,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-08",
+    "icsap": 605,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-09",
+    "icsap": 658,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-10",
+    "icsap": 628,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-11",
+    "icsap": 548,
+    "provisorio": false
+   },
+   {
+    "mes": "2023-12",
+    "icsap": 521,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-01",
+    "icsap": 583,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-02",
+    "icsap": 464,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-03",
+    "icsap": 605,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-04",
+    "icsap": 605,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-05",
+    "icsap": 560,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-06",
+    "icsap": 566,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-07",
+    "icsap": 548,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-08",
+    "icsap": 571,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-09",
+    "icsap": 495,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-10",
+    "icsap": 543,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-11",
+    "icsap": 482,
+    "provisorio": false
+   },
+   {
+    "mes": "2024-12",
+    "icsap": 511,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-01",
+    "icsap": 526,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-02",
+    "icsap": 467,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-03",
+    "icsap": 500,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-04",
+    "icsap": 499,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-05",
+    "icsap": 597,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-06",
+    "icsap": 557,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-07",
+    "icsap": 474,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-08",
+    "icsap": 541,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-09",
+    "icsap": 482,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-10",
+    "icsap": 475,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-11",
+    "icsap": 518,
+    "provisorio": false
+   },
+   {
+    "mes": "2025-12",
+    "icsap": 402,
+    "provisorio": false
+   },
+   {
+    "mes": "2026-01",
+    "icsap": 510,
+    "provisorio": false
+   },
+   {
+    "mes": "2026-02",
+    "icsap": 366,
+    "provisorio": false
+   },
+   {
+    "mes": "2026-03",
+    "icsap": 464,
+    "provisorio": false
+   },
+   {
+    "mes": "2026-04",
+    "icsap": 422,
+    "provisorio": false
+   },
+   {
+    "mes": "2026-05",
+    "icsap": 508,
+    "provisorio": false
+   },
+   {
+    "mes": "2026-06",
+    "icsap": 498,
+    "provisorio": false
+   },
+   {
+    "mes": "2026-07",
+    "icsap": 509,
+    "provisorio": false
+   },
+   {
+    "mes": "2026-08",
+    "icsap": 438,
+    "provisorio": true
+   },
+   {
+    "mes": "2026-09",
+    "icsap": 331,
+    "provisorio": true
+   },
+   {
+    "mes": "2026-10",
+    "icsap": 258,
+    "provisorio": true
+   }
+  ],
+  "distritos": [
+   {
+    "distrito_num": 1,
+    "distrito": "Duque de Caxias",
+    "a2023": 1056,
+    "a2026": 865
+   },
+   {
+    "distrito_num": 2,
+    "distrito": "Campos Elyseos",
+    "a2023": 1114,
+    "a2026": 782
+   },
+   {
+    "distrito_num": 3,
+    "distrito": "Imbariê",
+    "a2023": 558,
+    "a2026": 469
+   },
+   {
+    "distrito_num": 4,
+    "distrito": "Xerém",
+    "a2023": 279,
+    "a2026": 173
+   }
+  ],
+  "grupos": [
+   {
+    "grupo": "Doenças cerebrovasculares",
+    "a2023": 646,
+    "a2026": 439
+   },
+   {
+    "grupo": "Doenças pulmonares",
+    "a2023": 482,
+    "a2026": 233
+   },
+   {
+    "grupo": "Insuficiência cardíaca",
+    "a2023": 481,
+    "a2026": 352
+   },
+   {
+    "grupo": "Infecção da pele e tecido subcutâneo",
+    "a2023": 354,
+    "a2026": 199
+   },
+   {
+    "grupo": "Pneumonias bacterianas",
+    "a2023": 337,
+    "a2026": 325
+   },
+   {
+    "grupo": "Infecção no rim e trato urinário",
+    "a2023": 327,
+    "a2026": 200
+   },
+   {
+    "grupo": "Diabetes mellitus",
+    "a2023": 239,
+    "a2026": 143
+   },
+   {
+    "grupo": "Doenças relacionadas ao pré-natal e parto",
+    "a2023": 180,
+    "a2026": 219
+   },
+   {
+    "grupo": "Epilepsias",
+    "a2023": 121,
+    "a2026": 98
+   },
+   {
+    "grupo": "Asma",
+    "a2023": 102,
+    "a2026": 106
+   },
+   {
+    "grupo": "Preveníveis por imunização e condições sensíveis",
+    "a2023": 90,
+    "a2026": 73
+   },
+   {
+    "grupo": "Angina",
+    "a2023": 82,
+    "a2026": 87
+   },
+   {
+    "grupo": "Hipertensão",
+    "a2023": 77,
+    "a2026": 44
+   },
+   {
+    "grupo": "Gastroenterites infecciosas e complicações",
+    "a2023": 59,
+    "a2026": 87
+   },
+   {
+    "grupo": "Úlcera gastrointestinal",
+    "a2023": 56,
+    "a2026": 69
+   }
+  ]
+ },
+ "pipeline": {
+  "arquivos": 46,
+  "linhas_rj": 3522327,
+  "linhas_caxias_bruto": 196626
+ }
+}

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+dados_brutos/
+dados/
+site/prototipo.html
+ENTREGA_EMAIL.md
+*.part
