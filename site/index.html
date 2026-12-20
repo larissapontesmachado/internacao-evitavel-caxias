@@ -358,7 +358,7 @@ $('st').innerHTML=Q.status.map(s=>row(SN[s.cep_status]||esc(s.cep_status),s.pct,
 {
 const BB=Object.fromEntries(d.bairros.map(b=>[b.cd_bairro,b])),MP=d.mapa,ns='http://www.w3.org/2000/svg';
 const sv=$('msvg');sv.setAttribute('viewBox',`0 0 ${MP.w} ${MP.h}`);
-const PAL={taxa:['#f5e6ef','#e3b6d0','#c97bab','#9c4683','#6a1d57'],agua:['#fdf0df','#f8cf9c','#f0a352','#d9731c','#a04a0a']};
+const PAL={taxa:['#fde4e1','#f7aea5','#ec6b5e','#c73a2f','#8a1c15'],agua:['#fdf0df','#f8cf9c','#f0a352','#d9731c','#a04a0a']};
 const val={taxa:b=>b&&b.populacao>=1000?b.taxa_pad:null,agua:b=>b&&b.populacao>=1000&&b.indicadores?b.indicadores.sem_agua:null};
 const cortes={taxa:[50,60,70,80],agua:[20,40,60,80]},unid={taxa:'',agua:'%'};
 let modo='taxa';
