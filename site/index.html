@@ -100,6 +100,16 @@ h2::before{display:none}
 .kick b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;letter-spacing:0}
 #inicio .kick b{color:#14284a}
 section.band{border-top:1px solid var(--line)}
+
+.dk{background:linear-gradient(160deg,#1f4e8c,#14284a);color:#fff;border-radius:10px;padding:18px 20px;border:0;--ink:#fff;--mute:#c4d3ea;--soft:rgba(255,255,255,.12);--line:rgba(255,255,255,.1);--acc:#9cc3ff}
+.dk h3{margin-bottom:12px}
+.dk .fig{background:rgba(255,255,255,.12);border:0;border-radius:6px}
+ol.num{list-style:none;padding:18px 20px;margin:0;display:grid;gap:8px;counter-reset:n}
+.dk ol.num{padding:0}
+ol.num li{background:rgba(255,255,255,.12);padding:10px 14px 10px 48px;border-radius:6px;margin:0;max-width:none;position:relative;counter-increment:n}
+ol.num li::before{content:counter(n);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:#fff;color:#14284a;font-weight:700;font-size:13px;display:grid;place-items:center}
+ol.num.dk{padding:18px 20px}
+.minfo.dk{background:linear-gradient(160deg,#1f4e8c,#14284a)}
 </style>
 </head>
 <body>
@@ -166,8 +176,8 @@ section.band{border-top:1px solid var(--line)}
 <div>
 <h3>Por que isso importa</h3>
 <p id="porque"></p>
-<h3 style="margin-top:20px">As três perguntas da pesquisa</h3>
-<ol><li>As internações evitáveis diminuíram enquanto as Clínicas da Família se expandiam?</li><li>Onde e em quais doenças elas ainda não diminuíram?</li><li>Os bairros mais pobres internam mais?</li></ol>
+<div class="dk" style="margin-top:20px"><h3>As três perguntas da pesquisa</h3>
+<ol class="num"><li>As internações evitáveis diminuíram enquanto as Clínicas da Família se expandiam?</li><li>Onde e em quais doenças elas ainda não diminuíram?</li><li>Os bairros mais pobres internam mais?</li></ol></div>
 </div>
 </div>
 </div></section>
@@ -198,7 +208,7 @@ section.band{border-top:1px solid var(--line)}
 <div>
 <h3>3. Bairros mais pobres não internam mais, e isso também é um resultado</h3>
 <p>A ideia inicial era que os bairros mais vulneráveis teriam mais internações evitáveis. Para testar, foi montado um índice de vulnerabilidade de cada bairro com dados do Censo: falta de água encanada, esgoto, coleta de lixo e analfabetismo.</p>
-<p id="hip" style="font-family:Spectral,Georgia,serif;font-size:21px;line-height:1.3"></p>
+<div class="dk" style="margin-bottom:16px"><p id="hip" style="margin:0;font-family:Spectral,Georgia,serif;font-size:21px;line-height:1.3;max-width:none"></p></div>
 <p>As taxas variam bastante de um bairro para outro, mas não acompanham a pobreza nem a distância até o hospital. Uma explicação possível é a diferença na oferta de equipes de Saúde da Família entre os bairros, que é o próximo passo desta pesquisa.</p>
 </div>
 <div class="rows" id="ter"></div>
@@ -213,7 +223,7 @@ section.band{border-top:1px solid var(--line)}
 <div>
 <div class="tog" id="mtog"><button data-v="taxa" aria-pressed="true">Internações evitáveis</button><button data-v="agua" aria-pressed="false">Casas sem água da rede</button></div>
 <div class="leg" id="mleg"></div>
-<div class="minfo" id="minfo"><span class="note">Passe o mouse ou toque num bairro para ver os números.</span></div>
+<div class="minfo dk" id="minfo"><span class="note">Passe o mouse ou toque num bairro para ver os números.</span></div>
 <p id="mconc" style="margin-top:18px"></p>
 <p class="note">Malha de bairros do Censo 2022 (IBGE). Taxa por 10 mil moradores por ano, ajustada por idade, 2023–2026. Em cinza, bairros com poucos moradores ou menos de 10 casos.</p>
 </div>
@@ -245,10 +255,10 @@ section.band{border-top:1px solid var(--line)}
 <h2>O custo para a cidade e para as famílias</h2>
 <p>Média por ano, 2023 a 2025, só das internações que o posto de saúde poderia ter evitado.</p>
 <div class="two" style="margin-top:20px">
-<div><h3>Para a cidade</h3><div class="figs" id="imc" style="margin-top:12px"></div></div>
-<div><h3>Para as famílias</h3><div class="figs" id="imf" style="margin-top:12px"></div></div>
+<div class="dk"><h3>Para a cidade</h3><div class="figs" id="imc" style="margin-top:12px"></div></div>
+<div class="dk"><h3>Para as famílias</h3><div class="figs" id="imf" style="margin-top:12px"></div></div>
 </div>
-<p id="imq" style="margin-top:28px;font-family:Spectral,Georgia,serif;font-size:21px;line-height:1.3;max-width:60ch"></p>
+<div class="dk" style="margin-top:24px"><p id="imq" style="margin:0;font-family:Spectral,Georgia,serif;font-size:21px;line-height:1.3;max-width:none"></p></div>
 <p class="note">O valor é o que o SUS paga pela tabela nacional. Não inclui o que a prefeitura complementa, o transporte, os dias de trabalho perdidos nem o custo de uma morte evitável, que não aparecem nos dados. Apesar da queda no número de internações, o gasto total ficou estável, porque o valor pago por internação subiu no período. Por isso o ganho medido aqui é em pessoas e leitos, não em reais economizados.</p>
 </div></section>
 
@@ -274,7 +284,7 @@ section.band{border-top:1px solid var(--line)}
 <div class="two" style="margin-top:32px">
 <div>
 <h3>Em linguagem simples</h3>
-<ol>
+<ol class="num dk">
 <li><b>Coleta:</b> todas as internações do SUS no estado do Rio, de jan/2023 a out/2026, baixadas do DATASUS, o portal de dados do Ministério da Saúde. O período da pandemia ficou de fora.</li>
 <li><b>Abertura dos arquivos:</b> o formato do DATASUS não abre em programas comuns; foi escrito um programa próprio em Python para lê-los.</li>
 <li><b>Limpeza:</b> só moradores de Duque de Caxias, sem registros duplicados, com o tratamento do endereço explicado acima.</li>
