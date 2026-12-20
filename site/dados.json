@@ -1916,5 +1916,205 @@
   "arquivos": 46,
   "linhas_rj": 3522327,
   "linhas_caxias_bruto": 196626
+ },
+ "obitos": {
+  "internacoes": 24185,
+  "obitos": 2236,
+  "letalidade": 9.2,
+  "obitos_ano": 620,
+  "por_faixa": [
+   {
+    "grupo": "0-14",
+    "internacoes": 8505,
+    "obitos": 19,
+    "letalidade": 0.2
+   },
+   {
+    "grupo": "15-39",
+    "internacoes": 2637,
+    "obitos": 58,
+    "letalidade": 2.2
+   },
+   {
+    "grupo": "40-59",
+    "internacoes": 4011,
+    "obitos": 440,
+    "letalidade": 11.0
+   },
+   {
+    "grupo": "60-79",
+    "internacoes": 7021,
+    "obitos": 1186,
+    "letalidade": 16.9
+   },
+   {
+    "grupo": "80+",
+    "internacoes": 2011,
+    "obitos": 533,
+    "letalidade": 26.5
+   }
+  ],
+  "por_bloco": [
+   {
+    "grupo": "Cardiovasculares e crônicas",
+    "internacoes": 10095,
+    "obitos": 1759,
+    "letalidade": 17.4
+   },
+   {
+    "grupo": "Outras",
+    "internacoes": 2563,
+    "obitos": 190,
+    "letalidade": 7.4
+   },
+   {
+    "grupo": "Infecciosas",
+    "internacoes": 4541,
+    "obitos": 159,
+    "letalidade": 3.5
+   },
+   {
+    "grupo": "Respiratórias",
+    "internacoes": 5581,
+    "obitos": 127,
+    "letalidade": 2.3
+   },
+   {
+    "grupo": "Materno-infantis",
+    "internacoes": 1405,
+    "obitos": 1,
+    "letalidade": 0.1
+   }
+  ],
+  "por_local": [
+   {
+    "grupo": 0,
+    "internacoes": 19148,
+    "obitos": 1824,
+    "letalidade": 9.5
+   },
+   {
+    "grupo": 1,
+    "internacoes": 5037,
+    "obitos": 412,
+    "letalidade": 8.2
+   }
+  ],
+  "por_sexo": [
+   {
+    "grupo": 0,
+    "internacoes": 12370,
+    "obitos": 1119,
+    "letalidade": 9.0
+   },
+   {
+    "grupo": 1,
+    "internacoes": 11815,
+    "obitos": 1117,
+    "letalidade": 9.5
+   }
+  ],
+  "modelo": {
+   "auc_teste": 0.812,
+   "auc_treino": 0.803,
+   "n_treino": 19881,
+   "n_teste": 4304,
+   "calibracao": {
+    "previstos": 392,
+    "observados": 377
+   },
+   "razoes_chance": [
+    {
+     "variavel": "faixa=0-14",
+     "or": 0.03,
+     "ic_inf": 0.02,
+     "ic_sup": 0.04
+    },
+    {
+     "variavel": "faixa=15-39",
+     "or": 0.24,
+     "ic_inf": 0.18,
+     "ic_sup": 0.31
+    },
+    {
+     "variavel": "faixa=60-79",
+     "or": 1.61,
+     "ic_inf": 1.43,
+     "ic_sup": 1.81
+    },
+    {
+     "variavel": "faixa=80+",
+     "or": 3.04,
+     "ic_inf": 2.64,
+     "ic_sup": 3.51
+    },
+    {
+     "variavel": "bloco=Infecciosas",
+     "or": 0.33,
+     "ic_inf": 0.28,
+     "ic_sup": 0.39
+    },
+    {
+     "variavel": "bloco=Materno-infantis",
+     "or": 0.07,
+     "ic_inf": 0.01,
+     "ic_sup": 0.47
+    },
+    {
+     "variavel": "bloco=Outras",
+     "or": 0.66,
+     "ic_inf": 0.56,
+     "ic_sup": 0.77
+    },
+    {
+     "variavel": "bloco=Respiratórias",
+     "or": 0.71,
+     "ic_inf": 0.58,
+     "ic_sup": 0.88
+    },
+    {
+     "variavel": "distrito=2º Campos Elyseos",
+     "or": 0.96,
+     "ic_inf": 0.85,
+     "ic_sup": 1.09
+    },
+    {
+     "variavel": "distrito=3º Imbariê",
+     "or": 1.03,
+     "ic_inf": 0.89,
+     "ic_sup": 1.2
+    },
+    {
+     "variavel": "distrito=4º Xerém",
+     "or": 0.89,
+     "ic_inf": 0.73,
+     "ic_sup": 1.08
+    },
+    {
+     "variavel": "distrito=Bairro desconhecido",
+     "or": 1.05,
+     "ic_inf": 0.92,
+     "ic_sup": 1.2
+    },
+    {
+     "variavel": "masc",
+     "or": 1.01,
+     "ic_inf": 0.92,
+     "ic_sup": 1.11
+    },
+    {
+     "variavel": "urgencia",
+     "or": 1.07,
+     "ic_inf": 0.88,
+     "ic_sup": 1.31
+    },
+    {
+     "variavel": "fora",
+     "or": 0.9,
+     "ic_inf": 0.76,
+     "ic_sup": 1.06
+    }
+   ]
+  }
  }
 }

@@ -66,13 +66,17 @@ footer{font-size:14px;color:var(--mute);margin-top:28px}footer a{color:var(--acc
 .flow{list-style:none;padding:0;margin:0;display:grid;gap:6px}.flow li{padding:8px 12px;border-radius:6px;background:var(--bg);color:var(--ink);margin:0}.lane.good .flow li{background:rgba(255,255,255,.14);color:#fff}
 .flow li:not(:last-child)::after{content:" ↓";color:inherit;opacity:.6}
 table.ex{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}table.ex th,table.ex td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.ex th{font-size:13px;color:var(--mute);font-weight:600}table.ex td:first-child{font-weight:600}
+.or{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;margin-bottom:6px}
+.or .ax{position:relative;height:22px}.or .ax::before{content:"";position:absolute;left:var(--one);top:0;bottom:0;border-left:1px dashed var(--mute)}
+.or .ci{position:absolute;top:9px;height:4px;background:var(--acc2);border-radius:2px}.or .pt{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--acc)}
+.or .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.or.h{color:var(--mute);font-size:13px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-top:8px}
 ol{padding-left:1.2em;margin:0}ol li{margin-bottom:8px}
 </style>
 </head>
 <body>
 <nav class="scroll" aria-label="Seções">
-<a href="#inicio">Início</a><a href="#caxias">Duque de Caxias</a><a href="#pergunta">Internação evitável</a><a href="#resultados">Resultados</a><a href="#endereco">O problema do endereço</a><a href="#como">Como foi feito</a>
+<a href="#inicio">Início</a><a href="#caxias">Duque de Caxias</a><a href="#pergunta">Internação evitável</a><a href="#resultados">Resultados</a><a href="#obitos">Quem morre</a><a href="#endereco">O problema do endereço</a><a href="#como">Como foi feito</a>
 </nav>
 <p id="erro">Não foi possível carregar os dados (dados.json).</p>
 
@@ -173,6 +177,27 @@ ol{padding-left:1.2em;margin:0}ol li{margin-bottom:8px}
 </div>
 </div></section>
 
+<section class="band" id="obitos"><div class="wrap">
+<h2 id="otit"></h2>
+<p>Nem toda internação evitável termina bem. Esta parte da pesquisa olhou para as pessoas que morreram no hospital e procurou o que aumenta esse risco, usando um modelo estatístico que considera vários fatores ao mesmo tempo: idade, sexo, tipo de doença, se foi uma urgência, se a pessoa foi internada fora de Caxias e o distrito onde mora.</p>
+<div class="two" style="margin-top:24px">
+<div>
+<h3>A idade é o que mais pesa</h3>
+<p class="note">De cada 100 internados por doença evitável, quantos morreram no hospital (2023–2026)</p>
+<div class="rows" id="ofx"></div>
+<h3 style="margin-top:28px">Doenças do coração e crônicas são as mais letais</h3>
+<div class="rows" id="obl"></div>
+</div>
+<div>
+<h3>O que o modelo mostrou</h3>
+<p class="note">Chance de morrer comparada a um grupo de referência, já descontando os outros fatores. 1 = mesma chance; 3 = três vezes mais. A faixa mostra a margem estatística (95%).</p>
+<div id="oor"></div>
+<p id="oconc" style="margin-top:16px"></p>
+<p class="note" id="ovalid"></p>
+</div>
+</div>
+</div></section>
+
 <section class="band" id="endereco"><div class="wrap two">
 <div>
 <h2>O SUS nem sempre sabe onde o paciente mora</h2>
@@ -200,7 +225,7 @@ ol{padding-left:1.2em;margin:0}ol li{margin-bottom:8px}
 <li><b>Abertura dos arquivos:</b> o formato do DATASUS não abre em programas comuns; foi escrito um programa próprio em Python para lê-los.</li>
 <li><b>Limpeza:</b> só moradores de Caxias, sem registros duplicados, com o tratamento do endereço explicado acima.</li>
 <li><b>Bairro de cada paciente:</b> o CEP foi ligado ao bairro pelo cadastro de endereços do Censo 2022 (IBGE).</li>
-<li><b>Análise:</b> banco de dados analítico (DuckDB), contas em SQL e estatística (taxas ajustadas por idade, índice de vulnerabilidade, intervalo de confiança).</li>
+<li><b>Análise:</b> banco de dados analítico (DuckDB), contas em SQL e estatística (taxas ajustadas por idade, índice de vulnerabilidade, intervalo de confiança) e um modelo de regressão logística para o risco de morte, testado em dados que ele não tinha visto.</li>
 <li><b>Publicação:</b> só números agregados chegam a este site. Nenhum dado pessoal sai do computador onde a análise foi feita.</li>
 </ol>
 </div>
@@ -272,6 +297,17 @@ const cmax=Q.ceps_hospital[0].n;
 $('cep').innerHTML=Q.ceps_hospital.map(c=>`<div class="row hot" style="grid-template-columns:7em minmax(0,1fr) 8em"><span>${esc(c.cep.slice(0,5)+'-'+c.cep.slice(5))}</span><div class="bar"><i style="width:${c.n/cmax*100}%"></i></div><span class="v">${fmt(c.n)} · ${fmt(c.pct_um_hospital)}%</span></div>`).join('')+`<p class="note" style="margin:4px 0 0">Para comparar: um CEP comum tem em média ${fmt(Q.mediana_por_cep)} internações no período inteiro (mediana).</p>`;
 const SN={ok:'Bairro identificado',cep_hospital:'CEP do hospital',nao_localizado:'CEP fora do cadastro do IBGE',generico:'CEP genérico da cidade',ambiguo:'CEP de rodovia'};
 $('st').innerHTML=Q.status.map(s=>row(SN[s.cep_status]||esc(s.cep_status),s.pct,fmt(s.pct,1)+'%',s.cep_status==='cep_hospital'?'hot':'')).join('');
+// óbitos
+const O=d.obitos,mo=O.modelo;
+$('otit').textContent=`Cerca de ${fmt(O.obitos_ano)} pessoas por ano morrem no hospital por doenças que o posto de saúde poderia ter evitado`;
+$('ofx').innerHTML=O.por_faixa.map(f=>row(f.grupo==='80+'?'80 anos ou mais':f.grupo.replace('-',' a ')+' anos',f.letalidade/30*100,fmt(f.letalidade,1)+'%',f.grupo==='80+'?'hot':'')).join('');
+$('obl').innerHTML=O.por_bloco.map(b=>row(esc(b.grupo),b.letalidade/20*100,fmt(b.letalidade,1)+'%',b.letalidade>10?'hot':'')).join('');
+const RC=Object.fromEntries(mo.razoes_chance.map(r=>[r.variavel,r]));
+const SEL=[['faixa=80+','80 anos ou mais','× 40 a 59 anos'],['faixa=60-79','60 a 79 anos','× 40 a 59 anos'],['faixa=15-39','15 a 39 anos','× 40 a 59 anos'],['masc','Homens','× mulheres'],['fora','Internado fora de Caxias','× em Caxias'],['urgencia','Internação de urgência','× eletiva'],['distrito=3º Imbariê','Morar em Imbariê','× distrito sede'],['distrito=4º Xerém','Morar em Xerém','× distrito sede']];
+const lx=v=>Math.log(v),lo=lx(0.15),hi=lx(4),pos=v=>(Math.min(Math.max(lx(v),lo),hi)-lo)/(hi-lo)*100;
+$('oor').innerHTML=`<div class="or h"><span></span><span>menos chance ← 1 → mais chance</span><span></span></div>`+SEL.filter(x=>RC[x[0]]).map(([k,l,ref])=>{const r=RC[k];return `<div class="or" style="--one:${pos(1)}%"><span>${l} <span class="note">${ref}</span></span><div class="ax"><i class="ci" style="left:${pos(r.ic_inf)}%;width:${pos(r.ic_sup)-pos(r.ic_inf)}%"></i><i class="pt" style="left:${pos(r.or)}%"></i></div><span class="v">${fmt(r.or,2)}</span></div>`}).join('');
+$('oconc').textContent=`Depois de considerar a idade e a doença, ser homem, morar em um distrito ou outro e ser internado fora da cidade não mudam o risco de morrer: as faixas cruzam a linha do 1. O risco está na idade e no tipo de doença, as mesmas pessoas que mais dependem do acompanhamento contínuo da Clínica da Família.`;
+$('ovalid').textContent=`Modelo: regressão logística treinada com 2023–2025 (${fmt(mo.n_treino)} internações) e testada em 2026 (${fmt(mo.n_teste)}), meses que o modelo não viu. Acerto (AUC) de ${fmt(mo.auc_teste,2)} no teste; previu ${fmt(mo.calibracao.previstos)} mortes em 2026, e ocorreram ${fmt(mo.calibracao.observados)}.`;
 // pipeline
 const P=d.pipeline,ok=Q.status.find(s=>s.cep_status==='ok');
 $('pipe').innerHTML=[[fmt(P.linhas_rj/1e6,1)+' mi','internações no estado do Rio','46 arquivos mensais do SUS'],[fmt(Q.total),'de moradores de Caxias','sem duplicatas'],[fmt(M.pct_icsap,1)+'%','eram evitáveis','lista oficial do Ministério da Saúde'],[fmt(ok.pct,0)+'%','com bairro confiável','depois do tratamento do endereço'],['41','bairros, 4 distritos','limites oficiais do IBGE']]

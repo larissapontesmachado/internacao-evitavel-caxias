@@ -20,6 +20,8 @@ ICSAP são internações que um bom acompanhamento na atenção primária costum
 | Distritos | queda nos 4, de −16% (Imbariê) a −38% (Xerém) |
 | Grupos que não caíram | pneumonias e asma (estáveis), pré-natal (+22%) |
 | Hipótese "bairro mais vulnerável interna mais" | **não confirmada**: razão 0,98 (IC 95% 0,93–1,02) |
+| Mortes no hospital por doença evitável | **~620 por ano**; letalidade de 9,2%, chegando a 26,5% acima de 80 anos |
+| Modelo de risco de óbito (regressão logística) | idade e tipo de doença explicam o risco; sexo, distrito e ser internado fora de Caxias não mudam o risco. AUC de 0,81 em 2026 (dados não vistos) |
 
 A queda coincide com a expansão da atenção primária, mas **associação não é causa**.
 
@@ -42,6 +44,7 @@ Portaria 221/2008 ───┘
 | Análises | `src/05_analises.py` | Taxas por distrito e bairro, custo, evasão, doenças |
 | Vulnerabilidade | `src/06_vulnerabilidade.py` | Índice por PCA, taxas padronizadas por idade, razão de taxas com IC 95% |
 | Tendência | `src/07_tendencia.py` | Comparação 2023–2026 nos mesmos meses |
+| Óbitos | `src/08_obitos.py` | Regressão logística do óbito hospitalar (IRLS em NumPy), com validação temporal (treino 2023–2025, teste 2026), AUC e calibração |
 
 ### Qualidade de dados: o achado técnico central
 
@@ -60,6 +63,7 @@ O CEP é ligado ao bairro pelo **CNEFE 2022**, o cadastro de endereços do Censo
 - **Taxas:** por 10 mil habitantes por ano, com a população do Censo 2022 e **padronização direta por idade** em 5 faixas (padrão: população de Caxias).
 - **Índice de vulnerabilidade:** 1º componente principal de 5 indicadores do Censo 2022 (sem rede de água, esgoto inadequado, lixo não coletado, sem banheiro, analfabetismo 15+). Explica 55% da variância.
 - **Comparação:** razão de taxas entre tercis de vulnerabilidade, com IC 95% (aproximação de Poisson), e correlação de Spearman entre bairros.
+- **Risco de óbito:** regressão logística com faixa etária, sexo, grupo de doença, urgência, internação fora de Caxias e distrito. É implementada do zero (Newton-Raphson), e o resultado aparece como razões de chance com IC 95%. A validação é fora do tempo: o modelo treina em 2023–2025 e é testado em jan–out/2026, com AUC de 0,81 e 392 óbitos previstos contra 377 observados. O modelo é explicativo, não serve para decisão clínica individual.
 
 ## Privacidade (LGPD)
 
@@ -89,7 +93,8 @@ python -I src/03b_hospitais.py
 python -I src/04_banco.py
 python -I src/05_analises.py
 python -I src/06_vulnerabilidade.py
-python -I src/07_tendencia.py         # gera site/dados.json
+python -I src/07_tendencia.py
+python -I src/08_obitos.py            # completa site/dados.json
 python -m http.server --directory site 8000
 ```
 
