@@ -70,13 +70,20 @@ table.ex{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}tabl
 .or .ax{position:relative;height:22px}.or .ax::before{content:"";position:absolute;left:var(--one);top:0;bottom:0;border-left:1px dashed var(--mute)}
 .or .ci{position:absolute;top:9px;height:4px;background:var(--acc2);border-radius:2px}.or .pt{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--acc)}
 .or .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.or.h{color:var(--mute);font-size:13px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:16px;align-items:start}@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.mbox svg{width:100%;height:auto;max-height:78vh;display:block}
+.mbox path{stroke:#fff;stroke-width:.8;cursor:pointer}.mbox path:hover,.mbox path.on{stroke:var(--ink);stroke-width:2}
+.mbox text{font-size:24px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:6px;pointer-events:none}
+.tog{display:flex;gap:8px;flex-wrap:wrap}.tog button{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer}.tog button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.leg{display:flex;align-items:center;gap:6px;margin:14px 0;font-size:13px;color:var(--mute)}.leg i{display:inline-block;width:34px;height:12px;border-radius:2px}
+.minfo{padding:14px 16px;border-radius:8px;background:var(--soft);min-height:5.5em}.minfo b{font-size:18px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-top:8px}
 ol{padding-left:1.2em;margin:0}ol li{margin-bottom:8px}
 </style>
 </head>
 <body>
 <nav class="scroll" aria-label="Seções">
-<a href="#inicio">Início</a><a href="#caxias">Duque de Caxias</a><a href="#pergunta">Internação evitável</a><a href="#resultados">Resultados</a><a href="#obitos">Quem morre</a><a href="#impacto">Custo</a><a href="#endereco">O problema do endereço</a><a href="#como">Como foi feito</a>
+<a href="#inicio">Início</a><a href="#caxias">Duque de Caxias</a><a href="#pergunta">Internação evitável</a><a href="#resultados">Resultados</a><a href="#mapa">Mapa</a><a href="#obitos">Quem morre</a><a href="#impacto">Custo</a><a href="#endereco">O problema do endereço</a><a href="#como">Como foi feito</a>
 </nav>
 <p id="erro">Não foi possível carregar os dados (dados.json).</p>
 
@@ -174,6 +181,21 @@ ol{padding-left:1.2em;margin:0}ol li{margin-bottom:8px}
 <p>As taxas variam bastante de um bairro para outro, mas não acompanham a pobreza nem a distância até o hospital. Uma explicação possível é a diferença na oferta de equipes de Saúde da Família entre os bairros, que é o próximo passo desta pesquisa.</p>
 </div>
 <div class="rows" id="ter"></div>
+</div>
+</div></section>
+
+<section class="band" id="mapa"><div class="wrap">
+<h2 id="mtit"></h2>
+<p id="mlead"></p>
+<div class="mgrid">
+<div class="mbox"><svg id="msvg" role="img" aria-label="Mapa dos bairros de Duque de Caxias"></svg></div>
+<div>
+<div class="tog" id="mtog"><button data-v="taxa" aria-pressed="true">Internações evitáveis</button><button data-v="agua" aria-pressed="false">Casas sem água da rede</button></div>
+<div class="leg" id="mleg"></div>
+<div class="minfo" id="minfo"><span class="note">Passe o mouse ou toque num bairro para ver os números.</span></div>
+<p id="mconc" style="margin-top:18px"></p>
+<p class="note">Malha de bairros do Censo 2022 (IBGE). Taxa por 10 mil moradores por ano, ajustada por idade, 2023–2026. Em cinza, bairros com poucos moradores ou menos de 10 casos.</p>
+</div>
 </div>
 </div></section>
 
@@ -308,6 +330,31 @@ const cmax=Q.ceps_hospital[0].n;
 $('cep').innerHTML=Q.ceps_hospital.map(c=>`<div class="row hot" style="grid-template-columns:7em minmax(0,1fr) 8em"><span>${esc(c.cep.slice(0,5)+'-'+c.cep.slice(5))}</span><div class="bar"><i style="width:${c.n/cmax*100}%"></i></div><span class="v">${fmt(c.n)} · ${fmt(c.pct_um_hospital)}%</span></div>`).join('')+`<p class="note" style="margin:4px 0 0">Para comparar: um CEP comum tem em média ${fmt(Q.mediana_por_cep)} internações no período inteiro (mediana).</p>`;
 const SN={ok:'Bairro identificado',cep_hospital:'CEP do hospital',nao_localizado:'CEP fora do cadastro do IBGE',generico:'CEP genérico da cidade',ambiguo:'CEP de rodovia'};
 $('st').innerHTML=Q.status.map(s=>row(SN[s.cep_status]||esc(s.cep_status),s.pct,fmt(s.pct,1)+'%',s.cep_status==='cep_hospital'?'hot':'')).join('');
+// mapa
+{
+const BB=Object.fromEntries(d.bairros.map(b=>[b.cd_bairro,b])),MP=d.mapa,ns='http://www.w3.org/2000/svg';
+const sv=$('msvg');sv.setAttribute('viewBox',`0 0 ${MP.w} ${MP.h}`);
+const CORES=['#e8e9fb','#bcc0f3','#8e94ea','#5a62dd','#1f2bd0'];
+const val={taxa:b=>b&&b.populacao>=1000?b.taxa_pad:null,agua:b=>b&&b.populacao>=1000&&b.indicadores?b.indicadores.sem_agua:null};
+const cortes={taxa:[50,60,70,80],agua:[20,40,60,80]},unid={taxa:'',agua:'%'};
+let modo='taxa';
+const ok=d.bairros.filter(b=>b.populacao>=1000&&b.taxa_pad!=null).sort((a,b)=>b.taxa_pad-a.taxa_pad);
+const top=ok.slice(0,3),bx=ok[ok.length-1];
+$('mtit').textContent='Onde moram as pessoas que mais são internadas';
+$('mlead').textContent=`Cada bairro tem a cor da sua taxa de internações evitáveis. Em ${top.slice(0,2).map(b=>b.bairro).join(', ')} e ${top[2].bairro}, a taxa é cerca de ${fmt(top[0].taxa_pad/bx.taxa_pad,0)} vezes maior que em ${bx.bairro}. São esses bairros que mais ganhariam com o acompanhamento da Clínica da Família.`;
+const paths=MP.bairros.map(m=>{const e=document.createElementNS(ns,'path');e.setAttribute('d',m.d);e.dataset.k=m.cd_bairro;sv.appendChild(e);return e});
+const lab={};MP.bairros.forEach(m=>{const b=BB[m.cd_bairro];if(!b)return;const k=b.distrito_num;(lab[k]=lab[k]||[]).push([m.cx*b.populacao,m.cy*b.populacao,b.populacao])});
+Object.entries(lab).forEach(([k,a])=>{const p=a.reduce((s,x)=>s+x[2],0),t=document.createElementNS(ns,'text');t.setAttribute('x',a.reduce((s,x)=>s+x[0],0)/p);t.setAttribute('y',a.reduce((s,x)=>s+x[1],0)/p);t.setAttribute('text-anchor','middle');t.textContent=DN[k-1].slice(3);sv.appendChild(t)});
+const cor=v=>v==null?'#d9d9de':CORES[cortes[modo].filter(c=>v>=c).length];
+const pinta=()=>{paths.forEach(e=>e.setAttribute('fill',cor(val[modo](BB[e.dataset.k]))));
+ const c=cortes[modo];$('mleg').innerHTML=`<span>menos</span>`+CORES.map((x,i)=>`<i style="background:${x}" title="${i?c[i-1]:''}"></i>`).join('')+`<span>mais</span><span style="margin-left:8px">(${c[0]}${unid[modo]} a ${c[3]}${unid[modo]}+)</span>`;
+ $('mconc').textContent=modo==='taxa'?'Compare com o mapa de casas sem água da rede: os bairros com pior saneamento ficam quase todos no distrito de Imbariê, enquanto os que mais internam ficam sobretudo em Campos Elyseos e no distrito sede. Por isso a pesquisa concluiu que a pobreza sozinha não explica as internações evitáveis.':'Os bairros com pior saneamento ficam quase todos no distrito de Imbariê, onde em vários deles mais de 85% das casas não recebem água da rede. Volte ao mapa de internações: os bairros que mais internam ficam sobretudo em outras áreas.'};
+const info=e=>{paths.forEach(x=>x.classList.toggle('on',x===e));const b=BB[e.dataset.k];if(!b){$('minfo').textContent='Sem dados';return}
+ $('minfo').innerHTML=`<b>${esc(b.bairro)}</b><br><span class="note">${DN[b.distrito_num-1]} · ${fmt(b.populacao)} moradores</span><br>Internações evitáveis: <b>${b.taxa_pad==null||b.populacao<1000?'—':fmt(b.taxa_pad,0)}</b> por 10 mil/ano<br>Casas sem água da rede: <b>${b.indicadores?fmt(b.indicadores.sem_agua,0)+'%':'—'}</b> · Vulnerabilidade: ${b.grupo?esc(b.grupo):'—'}`};
+paths.forEach(e=>{e.addEventListener('mouseenter',()=>info(e));e.addEventListener('click',()=>info(e))});
+$('mtog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;modo=b.dataset.v;[...$('mtog').children].forEach(x=>x.setAttribute('aria-pressed',x===b));pinta()});
+pinta();
+}
 // óbitos
 const O=d.obitos,mo=O.modelo;
 $('otit').textContent=`Cerca de ${fmt(O.obitos_ano)} pessoas por ano morrem no hospital por doenças que o posto de saúde poderia ter evitado`;

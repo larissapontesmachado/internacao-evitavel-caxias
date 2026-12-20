@@ -46,6 +46,7 @@ Portaria 221/2008 ───┘
 | Vulnerabilidade | `src/06_vulnerabilidade.py` | Índice por PCA, taxas padronizadas por idade, razão de taxas com IC 95% |
 | Tendência | `src/07_tendencia.py` | Comparação 2023–2026 nos mesmos meses |
 | Impacto | `src/09_impacto.py` | Custo, dias, leitos e perfil dos internados (média anual 2023–2025) |
+| Mapa | `src/10_mapa.py` | Malha de bairros do Censo 2022 (IBGE) lida com pyshp, projetada e simplificada (Douglas-Peucker) em caminhos SVG |
 | Óbitos | `src/08_obitos.py` | Regressão logística do óbito hospitalar (IRLS em NumPy), com validação temporal (treino 2023–2025, teste 2026), AUC e calibração |
 
 ### Qualidade de dados: o achado técnico central
@@ -97,7 +98,8 @@ python -I src/05_analises.py
 python -I src/06_vulnerabilidade.py
 python -I src/07_tendencia.py
 python -I src/08_obitos.py
-python -I src/09_impacto.py           # completa site/dados.json
+python -I src/09_impacto.py
+python -I src/10_mapa.py              # completa site/dados.json (precisa da malha RJ_bairros_CD2022 em dados_brutos/malha)
 python -m http.server --directory site 8000
 ```
 
