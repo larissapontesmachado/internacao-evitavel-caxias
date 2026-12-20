@@ -90,6 +90,16 @@ h2{color:var(--ink)}h2::before{content:"";display:block;width:44px;height:4px;bo
 .lane.good{background:linear-gradient(160deg,#1f4e8c,#14284a)}
 .minfo,.lane{border:1px solid var(--line)}
 .tog button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+
+nav{gap:8px;padding-block:10px}
+nav a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:500;transition:background .2s,color .2s}
+nav a:hover{border-color:var(--acc);color:var(--acc)}
+nav a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+h2::before{display:none}
+.kick{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.kick b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px;letter-spacing:0}
+#inicio .kick b{color:#14284a}
+section.band{border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -348,7 +358,7 @@ $('st').innerHTML=Q.status.map(s=>row(SN[s.cep_status]||esc(s.cep_status),s.pct,
 {
 const BB=Object.fromEntries(d.bairros.map(b=>[b.cd_bairro,b])),MP=d.mapa,ns='http://www.w3.org/2000/svg';
 const sv=$('msvg');sv.setAttribute('viewBox',`0 0 ${MP.w} ${MP.h}`);
-const PAL={taxa:['#e6eefa','#b9cff0','#6f9fd8','#2f66b0','#163a6b'],agua:['#fdf0df','#f8cf9c','#f0a352','#d9731c','#a04a0a']};
+const PAL={taxa:['#f5e6ef','#e3b6d0','#c97bab','#9c4683','#6a1d57'],agua:['#fdf0df','#f8cf9c','#f0a352','#d9731c','#a04a0a']};
 const val={taxa:b=>b&&b.populacao>=1000?b.taxa_pad:null,agua:b=>b&&b.populacao>=1000&&b.indicadores?b.indicadores.sem_agua:null};
 const cortes={taxa:[50,60,70,80],agua:[20,40,60,80]},unid={taxa:'',agua:'%'};
 let modo='taxa';
@@ -390,6 +400,16 @@ const P=d.pipeline,ok=Q.status.find(s=>s.cep_status==='ok');
 $('pipe').innerHTML=[[fmt(P.linhas_rj/1e6,1)+' mi','internações no estado do Rio','46 arquivos mensais do SUS'],[fmt(Q.total),'de moradores de Duque de Caxias','sem duplicatas'],[fmt(M.pct_icsap,1)+'%','eram evitáveis','lista oficial do Ministério da Saúde'],[fmt(ok.pct,0)+'%','com bairro confiável','depois do tratamento do endereço'],['41','bairros, 4 distritos','limites oficiais do IBGE']]
  .map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span><em>${p[2]}</em></div>`).join('');
 }
+}
+</script>
+<script>
+{
+const links=[...document.querySelectorAll('nav a')];
+links.forEach((a,i)=>{const sec=document.querySelector(a.getAttribute('href'));const h=sec&&sec.querySelector('h1,h2');if(!h)return;
+ const k=document.createElement('div');k.className='kick';k.innerHTML=`<b>${i+1}</b><span>${a.textContent}</span>`;h.before(k)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+ const on=links.find(a=>a.classList.contains('on'));on&&on.scrollIntoView({block:'nearest',inline:'center'})}}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&io.observe(s)});
 }
 </script>
 </body>
