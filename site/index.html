@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5a66,#a3a1b3);--line:light-dark(#e4e3ea,#262838);--soft:light-dark(#f3f3f7,#161827);--acc:light-dark(#1d2bd8,#7f8cff);--acc2:light-dark(#c9cdf7,#2c3270);--warn:light-dark(#c2410c,#fb923c)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0e1514);--ink:light-dark(#1b2124,#e8eeec);--mute:light-dark(#5f676b,#9fb0ad);--line:light-dark(#e7e2d8,#23302e);--soft:light-dark(#f2eee6,#152120);--acc:light-dark(#0f766e,#4fd1bd);--acc2:light-dark(#a9dbd3,#1f4d47);--warn:light-dark(#c2410c,#fb923c);--hero:#0f3d3a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -79,6 +79,17 @@ table.ex{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}tabl
 .minfo{padding:14px 16px;border-radius:8px;background:var(--soft);min-height:5.5em}.minfo b{font-size:18px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-top:8px}
 ol{padding-left:1.2em;margin:0}ol li{margin-bottom:8px}
+
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+nav a{padding:4px 0;border-bottom:2px solid transparent}nav a:hover{border-bottom-color:var(--acc)}
+#inicio{background:radial-gradient(120% 90% at 100% 0%,#17605a 0%,var(--hero) 60%);color:#fff;--ink:#fff;--mute:#b9d6d1;--acc:#7fe3d1;--acc2:#2f7a71;--line:#2c5c57;--soft:#174a46}
+#inicio h1{max-width:18ch}
+.fig{padding:16px 18px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+#inicio .fig{background:rgba(255,255,255,.07)}
+h2{color:var(--ink)}h2::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--acc);margin-bottom:14px}
+.lane.good{background:linear-gradient(160deg,#0f766e,#0f3d3a)}
+.minfo,.lane{border:1px solid var(--line)}
+.tog button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -334,7 +345,7 @@ $('st').innerHTML=Q.status.map(s=>row(SN[s.cep_status]||esc(s.cep_status),s.pct,
 {
 const BB=Object.fromEntries(d.bairros.map(b=>[b.cd_bairro,b])),MP=d.mapa,ns='http://www.w3.org/2000/svg';
 const sv=$('msvg');sv.setAttribute('viewBox',`0 0 ${MP.w} ${MP.h}`);
-const CORES=['#e8e9fb','#bcc0f3','#8e94ea','#5a62dd','#1f2bd0'];
+const PAL={taxa:['#e3f3ef','#a9dbd3','#5fbcad','#24907f','#0f5e55'],agua:['#fdf0df','#f8cf9c','#f0a352','#d9731c','#a04a0a']};
 const val={taxa:b=>b&&b.populacao>=1000?b.taxa_pad:null,agua:b=>b&&b.populacao>=1000&&b.indicadores?b.indicadores.sem_agua:null};
 const cortes={taxa:[50,60,70,80],agua:[20,40,60,80]},unid={taxa:'',agua:'%'};
 let modo='taxa';
@@ -345,9 +356,9 @@ $('mlead').textContent=`Cada bairro tem a cor da sua taxa de internações evit�
 const paths=MP.bairros.map(m=>{const e=document.createElementNS(ns,'path');e.setAttribute('d',m.d);e.dataset.k=m.cd_bairro;sv.appendChild(e);return e});
 const lab={};MP.bairros.forEach(m=>{const b=BB[m.cd_bairro];if(!b)return;const k=b.distrito_num;(lab[k]=lab[k]||[]).push([m.cx*b.populacao,m.cy*b.populacao,b.populacao])});
 Object.entries(lab).forEach(([k,a])=>{const p=a.reduce((s,x)=>s+x[2],0),t=document.createElementNS(ns,'text');t.setAttribute('x',a.reduce((s,x)=>s+x[0],0)/p);t.setAttribute('y',a.reduce((s,x)=>s+x[1],0)/p);t.setAttribute('text-anchor','middle');t.textContent=DN[k-1].slice(3);sv.appendChild(t)});
-const cor=v=>v==null?'#d9d9de':CORES[cortes[modo].filter(c=>v>=c).length];
+const cor=v=>v==null?'#d8d4cc':PAL[modo][cortes[modo].filter(c=>v>=c).length];
 const pinta=()=>{paths.forEach(e=>e.setAttribute('fill',cor(val[modo](BB[e.dataset.k]))));
- const c=cortes[modo];$('mleg').innerHTML=`<span>menos</span>`+CORES.map((x,i)=>`<i style="background:${x}" title="${i?c[i-1]:''}"></i>`).join('')+`<span>mais</span><span style="margin-left:8px">(${c[0]}${unid[modo]} a ${c[3]}${unid[modo]}+)</span>`;
+ const c=cortes[modo];$('mleg').innerHTML=`<span>menos</span>`+PAL[modo].map((x,i)=>`<i style="background:${x}" title="${i?c[i-1]:''}"></i>`).join('')+`<span>mais</span><span style="margin-left:8px">(${c[0]}${unid[modo]} a ${c[3]}${unid[modo]}+)</span>`;
  $('mconc').textContent=modo==='taxa'?'Compare com o mapa de casas sem água da rede: os bairros com pior saneamento ficam quase todos no distrito de Imbariê, enquanto os que mais internam ficam sobretudo em Campos Elyseos e no distrito sede. Por isso a pesquisa concluiu que a pobreza sozinha não explica as internações evitáveis.':'Os bairros com pior saneamento ficam quase todos no distrito de Imbariê, onde em vários deles mais de 85% das casas não recebem água da rede. Volte ao mapa de internações: os bairros que mais internam ficam sobretudo em outras áreas.'};
 const info=e=>{paths.forEach(x=>x.classList.toggle('on',x===e));const b=BB[e.dataset.k];if(!b){$('minfo').textContent='Sem dados';return}
  $('minfo').innerHTML=`<b>${esc(b.bairro)}</b><br><span class="note">${DN[b.distrito_num-1]} · ${fmt(b.populacao)} moradores</span><br>Internações evitáveis: <b>${b.taxa_pad==null||b.populacao<1000?'—':fmt(b.taxa_pad,0)}</b> por 10 mil/ano<br>Casas sem água da rede: <b>${b.indicadores?fmt(b.indicadores.sem_agua,0)+'%':'—'}</b> · Vulnerabilidade: ${b.grupo?esc(b.grupo):'—'}`};
