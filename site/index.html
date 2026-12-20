@@ -295,15 +295,18 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=(x,d=0)=>Number(x).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(a,b)=>Math.round((b/a-1)*100);
 const sg=x=>(x>0?'+':'')+x+'%';
+const DC=['#0f766e','#e07a3f','#d4a017','#5b6cc4'];
+const SEQ=['#f3d9c4','#ecb28a','#e07a3f','#c2410c','#8f2d07'];
 const DN=['1º Duque de Caxias','2º Campos Elyseos','3º Imbariê','4º Xerém'];
-const row=(l,w,v,c='')=>`<div class="row ${c}"><span>${l}</span><div class="bar"><i style="width:${Math.max(0,Math.min(100,w))}%"></i></div><span class="v">${v}</span></div>`;
+const row=(l,w,v,c='',k='')=>`<div class="row ${c}"><span>${l}</span><div class="bar"><i style="width:${Math.max(0,Math.min(100,w))}%${k?';background:'+k:''}"></i></div><span class="v">${v}</span></div>`;
 fetch('dados.json').then(r=>r.json()).then(go).catch(()=>{$('erro').style.display='block'});
 function go(d){
 const A=d.tendencia.anual,a0=A[0],a3=A[A.length-1],M=d.municipio;
 $('figs').innerHTML=[[sg(pct(a0.icsap,a3.icsap)),'internações evitáveis, 2023 → 2026',1],[sg(pct(a0.total,a3.total)),'todas as internações, mesmo período',0]]
  .map(f=>`<div class="fig${f[2]?' k':''}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
 const mx=Math.max(...A.map(a=>a.icsap));
-$('yr').innerHTML=A.map(a=>`<div><b>${fmt(a.icsap)}</b><i style="height:${a.icsap/mx*80}%"></i><span>${a.ano}</span></div>`).join('');
+const YC=['#e07a3f','#e9a23b','#5fbcad','#0f766e'];
+$('yr').innerHTML=A.map((a,i)=>`<div><b>${fmt(a.icsap)}</b><i style="height:${a.icsap/mx*80}%;background:${YC[i%4]}"></i><span>${a.ano}</span></div>`).join('');
 // Duque de Caxias
 $('pop').textContent=fmt(Math.round(M.populacao/1000))+' mil';
 const B=d.bairros.filter(b=>b.indicadores),pt=B.reduce((s,b)=>s+b.populacao,0);
@@ -313,13 +316,13 @@ const pa=pior('sem_agua');
 $('cx').innerHTML=[[fmt(w('sem_agua'),0)+'%','das casas não recebem água da rede geral'],[fmt(w('esgoto_inad'),0)+'%','sem esgoto ligado à rede'],[fmt(w('sem_lixo'),0)+'%','sem coleta de lixo na porta'],[fmt(w('analfab'),1)+'%','dos adultos não sabem ler e escrever']]
  .map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')+`<p class="note" style="grid-column:1/-1;margin:0">Em ${B.filter(b=>b.populacao>=1000&&b.indicadores.sem_agua>50).length} dos ${B.filter(b=>b.populacao>=1000).length} bairros, mais da metade das casas não recebe água da rede geral. No bairro ${esc(pa.bairro)}, ${fmt(pa.indicadores.sem_agua,0)}% das casas não recebem água da rede geral.</p>`;
 const DP=d.distritos,dmx=Math.max(...DP.map(x=>x.pop));
-$('dpop').innerHTML=DP.map(x=>row(DN[x.distrito_num-1],x.pop/dmx*100,fmt(Math.round(x.pop/1000))+' mil')).join('');
+$('dpop').innerHTML=DP.map(x=>row(DN[x.distrito_num-1],x.pop/dmx*100,fmt(Math.round(x.pop/1000))+' mil','',DC[x.distrito_num-1])).join('');
 $('porque').textContent=`Em Duque de Caxias, são cerca de ${fmt(M.icsap_ano)} internações evitáveis por ano, que custam ao SUS R$ ${fmt(M.valor_ano/1e6,1)} milhões. Cada uma é uma pessoa afastada de casa e do trabalho, muitas vezes por dias, e um leito a menos para quem precisa de cirurgia ou emergência.`;
 // distritos e bairros
 const T=Object.fromEntries(d.tendencia.distritos.map(x=>[x.distrito_num,x]));
 let sel=2;
 const drawB=()=>{
- $('dist').innerHTML=DP.map(x=>{const t=T[x.distrito_num];return `<button aria-pressed="${x.distrito_num===sel}" data-k="${x.distrito_num}"><span class="nm">${DN[x.distrito_num-1]}</span><div class="bar"><i style="width:${x.taxa/80*100}%"></i></div><span class="v">${fmt(x.taxa,0)}</span><span class="d">${sg(pct(t.a2023,t.a2026))}</span></button>`}).join('');
+ $('dist').innerHTML=DP.map(x=>{const t=T[x.distrito_num];return `<button aria-pressed="${x.distrito_num===sel}" data-k="${x.distrito_num}"><span class="nm">${DN[x.distrito_num-1]}</span><div class="bar"><i style="width:${x.taxa/80*100}%;background:${DC[x.distrito_num-1]}"></i></div><span class="v">${fmt(x.taxa,0)}</span><span class="d">${sg(pct(t.a2023,t.a2026))}</span></button>`}).join('');
  const bs=d.bairros.filter(b=>b.distrito_num===sel).sort((a,b)=>(b.taxa_pad??-1)-(a.taxa_pad??-1));
  $('btit').textContent='Bairros de '+DN[sel-1]+': internações evitáveis por 10 mil moradores por ano';
  $('bt').innerHTML='<div class="h">Bairro</div><div class="h" style="text-align:right">Moradores</div><div class="h">Taxa</div>'+bs.map(b=>`<div>${esc(b.bairro)}</div><div class="n">${fmt(b.populacao)}</div>`+(b.taxa_pad==null?'<div class="sup">oculto: menos de 10 casos</div>':`<div class="cell"><div class="bar"><i style="width:${b.taxa_pad/110*100}%"></i></div><span class="v">${fmt(b.taxa_pad,0)}</span></div>`)).join('');
@@ -328,19 +331,19 @@ $('dist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 drawB();
 // doenças
 const G=d.tendencia.grupos.map(g=>[g.grupo,pct(g.a2023,g.a2026)]).sort((a,b)=>a[1]-b[1]);
-$('grp').innerHTML=G.map(g=>row(esc(g[0]),Math.abs(g[1])/60*100,sg(g[1]),g[1]<0?'hot':'up')).join('');
+$('grp').innerHTML=G.map(g=>row(esc(g[0]),Math.abs(g[1])/60*100,sg(g[1]),g[1]<0?'':'up',g[1]<0?'#24907f':'#e07a3f')).join('');
 // vulnerabilidade
 const V=d.vulnerabilidade;
 $('hip').textContent=`Resultado: os bairros mais vulneráveis internam praticamente o mesmo que os menos vulneráveis (razão de ${fmt(V.razao_alta_baixa,2)}, com margem estatística de ${fmt(V.ic95[0],2)} a ${fmt(V.ic95[1],2)}).`;
 const tm=Math.max(...V.grupos.map(g=>g.taxa_pad));
-$('ter').innerHTML='<p style="font-weight:600;margin:0 0 4px">Internações evitáveis por 10 mil moradores por ano, ajustadas por idade</p>'+V.grupos.map(g=>row(g.grupo+' vulnerabilidade',g.taxa_pad/tm*100,fmt(g.taxa_pad,0),g.grupo==='Alta'?'hot':'')).join('')+`<p class="note" style="margin:4px 0 0">${V.grupos.map(g=>g.grupo+': '+g.bairros+' bairros').join(' · ')}</p>`;
+$('ter').innerHTML='<p style="font-weight:600;margin:0 0 4px">Internações evitáveis por 10 mil moradores por ano, ajustadas por idade</p>'+V.grupos.map(g=>row(g.grupo+' vulnerabilidade',g.taxa_pad/tm*100,fmt(g.taxa_pad,0),'',{Baixa:'#5fbcad',Média:'#d4a017',Alta:'#e07a3f'}[g.grupo])).join('')+`<p class="note" style="margin:4px 0 0">${V.grupos.map(g=>g.grupo+': '+g.bairros+' bairros').join(' · ')}</p>`;
 // endereço
 const Q=d.qualidade,ch=Q.status.find(s=>s.cep_status==='cep_hospital');
 $('pcth').textContent=fmt(ch.pct,0)+'%';
 const cmax=Q.ceps_hospital[0].n;
 $('cep').innerHTML=Q.ceps_hospital.map(c=>`<div class="row hot" style="grid-template-columns:7em minmax(0,1fr) 8em"><span>${esc(c.cep.slice(0,5)+'-'+c.cep.slice(5))}</span><div class="bar"><i style="width:${c.n/cmax*100}%"></i></div><span class="v">${fmt(c.n)} · ${fmt(c.pct_um_hospital)}%</span></div>`).join('')+`<p class="note" style="margin:4px 0 0">Para comparar: um CEP comum tem em média ${fmt(Q.mediana_por_cep)} internações no período inteiro (mediana).</p>`;
 const SN={ok:'Bairro identificado',cep_hospital:'CEP do hospital',nao_localizado:'CEP fora do cadastro do IBGE',generico:'CEP genérico da cidade',ambiguo:'CEP de rodovia'};
-$('st').innerHTML=Q.status.map(s=>row(SN[s.cep_status]||esc(s.cep_status),s.pct,fmt(s.pct,1)+'%',s.cep_status==='cep_hospital'?'hot':'')).join('');
+$('st').innerHTML=Q.status.map(s=>row(SN[s.cep_status]||esc(s.cep_status),s.pct,fmt(s.pct,1)+'%','',{ok:'#0f766e',cep_hospital:'#e07a3f',nao_localizado:'#d4a017',generico:'#c9b99a',ambiguo:'#5b6cc4'}[s.cep_status])).join('');
 // mapa
 {
 const BB=Object.fromEntries(d.bairros.map(b=>[b.cd_bairro,b])),MP=d.mapa,ns='http://www.w3.org/2000/svg';
@@ -369,8 +372,8 @@ pinta();
 // óbitos
 const O=d.obitos,mo=O.modelo;
 $('otit').textContent=`Cerca de ${fmt(O.obitos_ano)} pessoas por ano morrem no hospital por doenças que o posto de saúde poderia ter evitado`;
-$('ofx').innerHTML=O.por_faixa.map(f=>row(f.grupo==='80+'?'80 anos ou mais':f.grupo.replace('-',' a ')+' anos',f.letalidade/30*100,fmt(f.letalidade,1)+'%',f.grupo==='80+'?'hot':'')).join('');
-$('obl').innerHTML=O.por_bloco.map(b=>row(esc(b.grupo),b.letalidade/20*100,fmt(b.letalidade,1)+'%',b.letalidade>10?'hot':'')).join('');
+$('ofx').innerHTML=O.por_faixa.map(f=>row(f.grupo==='80+'?'80 anos ou mais':f.grupo.replace('-',' a ')+' anos',f.letalidade/30*100,fmt(f.letalidade,1)+'%','',SEQ[O.por_faixa.indexOf(f)])).join('');
+$('obl').innerHTML=O.por_bloco.map(b=>row(esc(b.grupo),b.letalidade/20*100,fmt(b.letalidade,1)+'%','',['#c2410c','#e07a3f','#d4a017','#5fbcad','#5b6cc4'][O.por_bloco.indexOf(b)])).join('');
 const RC=Object.fromEntries(mo.razoes_chance.map(r=>[r.variavel,r]));
 const SEL=[['faixa=80+','80 anos ou mais','× 40 a 59 anos'],['faixa=60-79','60 a 79 anos','× 40 a 59 anos'],['faixa=15-39','15 a 39 anos','× 40 a 59 anos'],['masc','Homens','× mulheres'],['fora','Internado fora de Duque de Caxias','× em Duque de Caxias'],['urgencia','Internação de urgência','× eletiva'],['distrito=3º Imbariê','Morar em Imbariê','× distrito sede'],['distrito=4º Xerém','Morar em Xerém','× distrito sede']];
 const lx=v=>Math.log(v),lo=lx(0.15),hi=lx(4),pos=v=>(Math.min(Math.max(lx(v),lo),hi)-lo)/(hi-lo)*100;
